@@ -1,0 +1,133 @@
+name: Agent CD
+
+on:
+  push:
+    branches: ["main"]
+    paths-ignore:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "*.md"
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref to deploy (branch, tag, or SHA)"
+        required: false
+        default: "main"
+
+env:
+  DEPLOY_HOST: 158.132.12.57
+  DEPLOY_PORT: 10022
+  DEPLOY_USER: wenjixu
+  AGENT_DIR: ~/neobanker/agent
+  SERVICE_NAME: neobanker-agent
+  DEPLOY_REF: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.ref_name }}
+
+jobs:
+  verify:
+    name: Verify before deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.DEPLOY_REF }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: uv sync --all-extras
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Run tests
+        run: uv run pytest -v --tb=short
+
+  deploy:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ env.DEPLOY_HOST }}
+          port: ${{ env.DEPLOY_PORT }}
+          username: ${{ env.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          timeout: 600s
+          script: |
+            set -e
+            echo "=== [1/7] Ensuring uv CLI is available ==="
+            if ! command -v uv >/dev/null 2>&1; then
+              echo "uv not found. Installing via official installer..."
+              curl -LsSf https://astral.sh/uv/install.sh | sh
+            fi
+            export PATH="$HOME/.local/bin:$PATH"
+            if ! command -v uv >/dev/null 2>&1; then
+              echo "ERROR: uv is still not available after installer run"
+              exit 1
+            fi
+            uv --version
+
+            echo "=== [2/7] Pulling target code ==="
+            cd ${{ env.AGENT_DIR }}
+            git fetch origin
+            if git rev-parse --verify "origin/${{ env.DEPLOY_REF }}" >/dev/null 2>&1; then
+              git reset --hard "origin/${{ env.DEPLOY_REF }}"
+            else
+              echo "ERROR: deploy ref origin/${{ env.DEPLOY_REF }} does not exist on remote"
+              exit 1
+            fi
+
+            echo "=== [3/7] Verifying runtime env file ==="
+            if [ ! -f /etc/neobanker-agent.env ]; then
+              echo "ERROR: /etc/neobanker-agent.env is missing on server"
+              exit 1
+            fi
+            grep -q '^AGENT_INTERNAL_KEY=' /etc/neobanker-agent.env || {
+              echo "ERROR: AGENT_INTERNAL_KEY is missing in /etc/neobanker-agent.env"
+              exit 1
+            }
+            grep -q '^ZHIPUAI_API_KEY=' /etc/neobanker-agent.env || {
+              echo "WARNING: ZHIPUAI_API_KEY missing in /etc/neobanker-agent.env"
+            }
+            grep -q '^GEMINI_API_KEY=' /etc/neobanker-agent.env || {
+              echo "WARNING: GEMINI_API_KEY missing in /etc/neobanker-agent.env"
+            }
+
+            echo "=== [4/7] Installing dependencies ==="
+            uv sync --all-extras
+
+            echo "=== [5/7] Restarting service ==="
+            pkill -f "uvicorn main:app" || true
+            sleep 3
+            cd ${{ env.AGENT_DIR }}
+            source /etc/neobanker-agent.env
+            nohup uv run uvicorn main:app --host 0.0.0.0 --port 8000 > ~/neobanker-agent.log 2>&1 &
+            sleep 3
+                       
+            echo "=== [6/7] Health check ==="
+            for i in {1..6}; do
+              STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:8000/health || echo "000")
+              if [ "$STATUS" = "200" ]; then
+                echo "Health check passed (HTTP $STATUS) after ${i}x3s"
+                break
+              fi
+              echo "Attempt $i/6: HTTP $STATUS — waiting 3s..."
+              sleep 3
+              if [ $i -eq 6 ]; then
+                echo "ERROR: Health check failed after 18s"
+                exit 1
+              fi
+            done
+
+            echo "=== [7/7] Deployment summary ==="
+            echo "Deployed ref: ${{ env.DEPLOY_REF }}"
+            echo "=== Deployment complete! ==="

@@ -1,0 +1,60 @@
+agent:
+  max_tool_calls: 8
+  max_query_rows: 200
+  timeout_seconds: 120
+
+llm:
+  provider: "gemini"
+  model: "gemini-2.5-flash"
+  fallback_models:
+    - "gemini-2.5-flash-lite"
+    - "gemini-2.5-pro"
+  base_url: "https://generativelanguage.googleapis.com/v1beta"
+  api_key: "${GEMINI_API_KEY}"
+  temperature: 0.0
+  max_tokens: 10,000
+  timeout_seconds: 60
+  # Optional: geo-aware provider chains consumed by llm.gateway.LLMGateway.
+  # Agent main loop still uses the legacy provider above until P2 wires the
+  # gateway in. Add/remove regions freely; blocked regions honor
+  # AGENT_GEMINI_BLOCKED_REGIONS (default CN,HK).
+  default_region: "CH"
+  chains:
+    CH:
+      - name: gemini
+        models:
+          - gemini-2.5-flash
+          - gemini-2.5-flash-lite
+        api_key: "${GEMINI_API_KEY}"
+      - name: claude
+        models:
+          - claude-haiku-4-5-20251001
+        api_key: "${ANTHROPIC_API_KEY}"
+      - name: glm
+        models:
+          - glm-4.7-flash
+        api_key: "${ZHIPUAI_API_KEY}"
+    CN:
+      - name: glm
+        models:
+          - glm-4.7-flash
+          - glm-4-flash
+        api_key: "${ZHIPUAI_API_KEY}"
+      - name: claude
+        models:
+          - claude-haiku-4-5-20251001
+        api_key: "${ANTHROPIC_API_KEY}"
+    HK:
+      - name: glm
+        models:
+          - glm-4.7-flash
+          - glm-4-flash
+        api_key: "${ZHIPUAI_API_KEY}"
+      - name: claude
+        models:
+          - claude-haiku-4-5-20251001
+        api_key: "${ANTHROPIC_API_KEY}"
+
+spring_boot:
+  base_url: "http://localhost:8080"
+  internal_api_key: "${AGENT_INTERNAL_KEY}"

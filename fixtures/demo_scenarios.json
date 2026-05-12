@@ -1,0 +1,432 @@
+{
+  "scenarios": [
+    {
+      "id": "hsbc-services",
+      "trigger": {
+        "message_contains": [
+          "what services",
+          "services does this bank",
+          "services offered",
+          "hsbc services"
+        ],
+        "context_sort_id": "HSBC"
+      },
+      "pipeline": [
+        {
+          "type": "trace",
+          "data": {
+            "step": "intent",
+            "detail": "Classified as bank_services_query"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "plan",
+            "detail": "Fetch HSBC service catalogue from demo fixtures"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool",
+            "detail": "get_bank_services(sort_id=HSBC)"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool_result",
+            "detail": "Retrieved 6 HSBC services"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "HSBC Hong Kong offers a comprehensive range of services:\n\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Personal Banking** — savings, current accounts, deposits\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Wealth Management** — investment advice and portfolio support\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Credit Cards** — cashback and premium cards\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Mortgages** — home loan products\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Business Banking** — SME and corporate services\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Foreign Exchange** — multi-currency and FX services"
+          }
+        },
+        {
+          "type": "references",
+          "data": [
+            {
+              "tool": "demo_data",
+              "table": "HSBC Hong Kong",
+              "title": "HSBC Hong Kong",
+              "url": "https://www.hsbc.com.hk/"
+            },
+            {
+              "tool": "demo_data",
+              "table": "About HSBC",
+              "title": "About HSBC Hong Kong",
+              "url": "https://www.about.hsbc.com.hk/"
+            }
+          ]
+        },
+        {
+          "type": "suggestions",
+          "data": [
+            "Tell me about this bank",
+            "Compare HSBC and Standard Chartered",
+            "What are HSBC's mortgage options?"
+          ]
+        },
+        {
+          "type": "done",
+          "data": {
+            "conversation_id": "demo-hsbc-services",
+            "usage": {
+              "prompt_tokens": 90,
+              "completion_tokens": 150
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hsbc-about",
+      "trigger": {
+        "message_contains": [
+          "about this bank",
+          "tell me about this bank",
+          "what is hsbc"
+        ],
+        "context_sort_id": "HSBC"
+      },
+      "pipeline": [
+        {
+          "type": "trace",
+          "data": {
+            "step": "intent",
+            "detail": "Classified as bank_overview_query"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "plan",
+            "detail": "Fetch HSBC profile and establishment history"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool",
+            "detail": "get_bank_profile(sort_id=HSBC)"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool_result",
+            "detail": "Retrieved HSBC overview profile"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "**HSBC Hong Kong** is one of Hong Kong's oldest and largest banks, founded in **1865**.\n\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Headquarters:** Central, Hong Kong\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Branches:** 92\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "- **Role:** A long-standing cornerstone of Hong Kong's financial system"
+          }
+        },
+        {
+          "type": "references",
+          "data": [
+            {
+              "tool": "demo_data",
+              "table": "HSBC History",
+              "title": "HSBC History",
+              "url": "https://www.about.hsbc.com.hk/our-history"
+            }
+          ]
+        },
+        {
+          "type": "suggestions",
+          "data": [
+            "What services does this bank offer?",
+            "Compare HSBC and Standard Chartered",
+            "How many branches does HSBC have?"
+          ]
+        },
+        {
+          "type": "done",
+          "data": {
+            "conversation_id": "demo-hsbc-about",
+            "usage": {
+              "prompt_tokens": 80,
+              "completion_tokens": 130
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-hsbc-scb",
+      "trigger": {
+        "message_contains": [
+          "compare hsbc and standard chartered",
+          "hsbc vs standard chartered",
+          "compare with standard chartered"
+        ]
+      },
+      "pipeline": [
+        {
+          "type": "trace",
+          "data": {
+            "step": "intent",
+            "detail": "Classified as bank_comparison"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "plan",
+            "detail": "Compare HSBC and SCB summary attributes"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool",
+            "detail": "get_bank_profile(sort_id=HSBC)"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool",
+            "detail": "get_bank_profile(sort_id=SCB)"
+          }
+        },
+        {
+          "type": "trace",
+          "data": {
+            "step": "tool_result",
+            "detail": "Retrieved both profiles"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "**HSBC vs Standard Chartered (Hong Kong)**\n\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "| Attribute | HSBC | Standard Chartered |\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "|---|---|---|\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "| Founded | 1865 | 1859 |\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "| Branches | 92 | 70 |\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "| Headquarters | Central, HK | Central, HK |\n\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "HSBC has a larger local branch footprint, while Standard Chartered has wider cross-border specialization."
+          }
+        },
+        {
+          "type": "references",
+          "data": [
+            {
+              "tool": "demo_data",
+              "table": "HSBC Hong Kong",
+              "title": "HSBC Hong Kong",
+              "url": "https://www.hsbc.com.hk/"
+            },
+            {
+              "tool": "demo_data",
+              "table": "Standard Chartered Hong Kong",
+              "title": "Standard Chartered Hong Kong",
+              "url": "https://www.sc.com/hk/"
+            }
+          ]
+        },
+        {
+          "type": "suggestions",
+          "data": [
+            "Add BOCHK to the comparison",
+            "Tell me about this bank",
+            "What services does this bank offer?"
+          ]
+        },
+        {
+          "type": "done",
+          "data": {
+            "conversation_id": "demo-compare",
+            "usage": {
+              "prompt_tokens": 120,
+              "completion_tokens": 180
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "default-greeting",
+      "trigger": {
+        "message_contains": [
+          "hello",
+          "hi",
+          "help"
+        ]
+      },
+      "pipeline": [
+        {
+          "type": "trace",
+          "data": {
+            "step": "intent",
+            "detail": "Classified as greeting"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "你好！我是 Neobanker 助手，当前运行在 Demo 模式。\n\n"
+          }
+        },
+        {
+          "type": "chunk",
+          "data": {
+            "text": "I can help with bank overviews, services, and comparisons for HSBC, Standard Chartered, and BOCHK."
+          }
+        },
+        {
+          "type": "suggestions",
+          "data": [
+            "Tell me about this bank",
+            "What services does this bank offer?",
+            "Compare HSBC and Standard Chartered"
+          ]
+        },
+        {
+          "type": "done",
+          "data": {
+            "conversation_id": "demo-greeting",
+            "usage": {
+              "prompt_tokens": 20,
+              "completion_tokens": 40
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "fallback": {
+    "id": "fallback",
+    "pipeline": [
+      {
+        "type": "trace",
+        "data": {
+          "step": "intent",
+          "detail": "No specific scripted scenario matched"
+        }
+      },
+      {
+        "type": "chunk",
+        "data": {
+          "text": "I'm running in offline demo mode with scripted answers. "
+        }
+      },
+      {
+        "type": "chunk",
+        "data": {
+          "text": "Try asking about HSBC, Standard Chartered, or comparing both banks."
+        }
+      },
+      {
+        "type": "suggestions",
+        "data": [
+          "Tell me about this bank",
+          "What services does this bank offer?",
+          "Compare HSBC and Standard Chartered"
+        ]
+      },
+      {
+        "type": "done",
+        "data": {
+          "conversation_id": "demo-fallback",
+          "usage": {
+            "prompt_tokens": 15,
+            "completion_tokens": 30
+          }
+        }
+      }
+    ]
+  }
+}

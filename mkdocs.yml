@@ -1,0 +1,62 @@
+site_name: Neobanker Agent
+site_description: AI-powered banking assistant agent documentation
+repo_url: https://github.com/neo-banker/neobanker-agent
+repo_name: neo-banker/neobanker-agent
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - content.code.copy
+    - navigation.top
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - 首页: index.md
+  - 系统架构: architecture.md
+  - 环境配置: environment-setup.md
+  - 配置参考: configuration.md
+  - API 参考: api-reference.md
+  - LLM 策略: llm-strategy.md
+  - 部署指南: deployment.md
+  - 演示指南: demo-guide.md
+  - 开发指南: development.md
+  - English Docs:
+      - Home (EN): index.en.md
+      - Architecture (EN): architecture.en.md
+      - Environment Setup (EN): environment-setup.en.md
+      - Configuration (EN): configuration.en.md
+      - API Reference (EN): api-reference.en.md
+      - LLM Strategy (EN): llm-strategy.en.md
+      - Deployment (EN): deployment.en.md
+      - Demo Guide (EN): demo-guide.en.md
+      - Development (EN): development.en.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
