@@ -1,4 +1,4 @@
-"""compute_metric — replace neobanker's calculator for the forecasting domain.
+"""compute_metric — replace liulian's calculator for the forecasting domain.
 
 Common forecast-evaluation metrics computed against /forecasts data
 fetched from liulian-api. The LLM never sees raw signal arrays, only

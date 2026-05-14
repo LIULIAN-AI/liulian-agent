@@ -53,4 +53,4 @@ For local-only/offline testing, switch provider via `/agent/settings/provider`:
 
 ## Demo mode option
 
-When `NEOBANKER_DEMO_MODE=1` (or request header `X-Demo-Mode: 1`), the chat route uses scripted fixtures and does not call external LLM APIs.
+When `LIULIAN_DEMO_MODE=1` (or request header `X-Demo-Mode: 1`), the chat route uses scripted fixtures and does not call external LLM APIs.

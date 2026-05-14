@@ -18,8 +18,8 @@ env:
   DEPLOY_HOST: 158.132.12.57
   DEPLOY_PORT: 10022
   DEPLOY_USER: wenjixu
-  AGENT_DIR: ~/neobanker/agent
-  SERVICE_NAME: neobanker-agent
+  AGENT_DIR: ~/liulian/agent
+  SERVICE_NAME: liulian-agent
   DEPLOY_REF: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || github.ref_name }}
 
 jobs:
@@ -87,19 +87,19 @@ jobs:
             fi
 
             echo "=== [3/7] Verifying runtime env file ==="
-            if [ ! -f /etc/neobanker-agent.env ]; then
-              echo "ERROR: /etc/neobanker-agent.env is missing on server"
+            if [ ! -f /etc/liulian-agent.env ]; then
+              echo "ERROR: /etc/liulian-agent.env is missing on server"
               exit 1
             fi
-            grep -q '^AGENT_INTERNAL_KEY=' /etc/neobanker-agent.env || {
-              echo "ERROR: AGENT_INTERNAL_KEY is missing in /etc/neobanker-agent.env"
+            grep -q '^AGENT_INTERNAL_KEY=' /etc/liulian-agent.env || {
+              echo "ERROR: AGENT_INTERNAL_KEY is missing in /etc/liulian-agent.env"
               exit 1
             }
-            grep -q '^ZHIPUAI_API_KEY=' /etc/neobanker-agent.env || {
-              echo "WARNING: ZHIPUAI_API_KEY missing in /etc/neobanker-agent.env"
+            grep -q '^ZHIPUAI_API_KEY=' /etc/liulian-agent.env || {
+              echo "WARNING: ZHIPUAI_API_KEY missing in /etc/liulian-agent.env"
             }
-            grep -q '^GEMINI_API_KEY=' /etc/neobanker-agent.env || {
-              echo "WARNING: GEMINI_API_KEY missing in /etc/neobanker-agent.env"
+            grep -q '^GEMINI_API_KEY=' /etc/liulian-agent.env || {
+              echo "WARNING: GEMINI_API_KEY missing in /etc/liulian-agent.env"
             }
 
             echo "=== [4/7] Installing dependencies ==="
@@ -109,8 +109,8 @@ jobs:
             pkill -f "uvicorn main:app" || true
             sleep 3
             cd ${{ env.AGENT_DIR }}
-            source /etc/neobanker-agent.env
-            nohup uv run uvicorn main:app --host 0.0.0.0 --port 8000 > ~/neobanker-agent.log 2>&1 &
+            source /etc/liulian-agent.env
+            nohup uv run uvicorn main:app --host 0.0.0.0 --port 8000 > ~/liulian-agent.log 2>&1 &
             sleep 3
                        
             echo "=== [6/7] Health check ==="

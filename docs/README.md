@@ -187,7 +187,7 @@ docs/
 
 > ⚠ 历史术语 **IDP** (Integrated Data Platform)、**DRP** (Data Refinery Platform)、**Smart Analyst Desktop** 已弃用。新内容一律用 **璞炼 Studio**（数据平台）和 **灵犀 Studio**（AI 工作站）。
 
-> 📦 **璞炼 Studio 已迁移至独立仓库** — 所有与数据平台相关的设计、原型和文档现在维护在 [`neo-banker/creuset-studio`](https://github.com/neo-banker/creuset-studio)。本仓库中的 §8 路线图、§9 三支柱架构、命名文档等保留作为上下文参考。
+> 📦 **璞炼 Studio 已迁移至独立仓库** — 所有与数据平台相关的设计、原型和文档现在维护在 [`liulian-ai/creuset-studio`](https://github.com/liulian-ai/creuset-studio)。本仓库中的 §8 路线图、§9 三支柱架构、命名文档等保留作为上下文参考。
 
 ---
 

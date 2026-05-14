@@ -9,7 +9,7 @@ from main import app
 
 
 def test_settings_requires_valid_key():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             missing = client.get("/agent/settings")
             wrong = client.get("/agent/settings", params={"key": "wrong"})
@@ -19,7 +19,7 @@ def test_settings_requires_valid_key():
 
 
 def test_settings_returns_503_when_key_unconfigured():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": ""}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": ""}):
         with TestClient(app) as client:
             resp = client.get("/agent/settings", params={"key": "any"})
 
@@ -27,7 +27,7 @@ def test_settings_returns_503_when_key_unconfigured():
 
 
 def test_provider_switch_rejects_unknown_provider():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             resp = client.post(
                 "/agent/settings/provider",
@@ -40,7 +40,7 @@ def test_provider_switch_rejects_unknown_provider():
 
 
 def test_provider_switch_rejects_blank_provider():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             resp = client.post(
                 "/agent/settings/provider",
@@ -55,7 +55,7 @@ def test_provider_switch_rejects_blank_provider():
 def test_provider_switch_updates_runtime_provider():
     expected_settings_fields = {"provider", "available_providers", "demo_mode_hint"}
 
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             before = client.get("/agent/settings", params={"key": "test-key"})
             switched = client.post(
@@ -89,7 +89,7 @@ def test_provider_switch_updates_runtime_provider():
 
 
 def test_settings_returns_503_when_registry_unconfigured():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             with patch("main._provider_registry", None):
                 resp = client.get("/agent/settings", params={"key": "test-key"})
@@ -98,7 +98,7 @@ def test_settings_returns_503_when_registry_unconfigured():
 
 
 def test_invalid_key_does_not_expose_registry_state():
-    with patch.dict(os.environ, {"NEOBANKER_PRESENTATION_KEY": "test-key"}):
+    with patch.dict(os.environ, {"LIULIAN_PRESENTATION_KEY": "test-key"}):
         with TestClient(app) as client:
             with patch("main._provider_registry", None):
                 resp = client.get("/agent/settings", params={"key": "wrong"})

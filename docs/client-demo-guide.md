@@ -29,14 +29,14 @@
 > - `[NEW]` **三态布局切换**：Chat+Canvas（默认）/ Canvas-only / Chat-only 三种工作模式自由切换。折叠按钮位于各面板 header，底部有还原按钮。防呆设计——永远不会出现两个面板都消失的情况。快捷键：`Cmd+Shift+F/C/W`。
 > - `[NEW]` **InlineBIWidget 图表类型切换**：聊天内嵌图表在宽屏模式下新增 Bar/Line/Area/Radar 四按钮工具栏，可直接在聊天内切换图表类型（需 Agent 后端返回 chart 数据块，demo 模式暂不可见）。
 > - `[NEW]` **Open in Canvas 自动展开**：点击聊天内嵌图表的 "Open in Canvas" 按钮，Widget 添加到 Canvas 的同时自动展开 Canvas 面板（如果处于折叠状态）。
-> - 详见 `neobanker-frontend-MVP-V3/docs/developer-updates.md` 2026-04-26 v2 段。
+> - 详见 `liulian-web/docs/developer-updates.md` 2026-04-26 v2 段。
 
 > **v10 · 增量速读（2026-04-26，WF-B6 报告构建器完整实现）** — 客户 demo / 路演同事请重点关注：
 > - `[NEW]` **报告构建器（Report Builder）**：AI Assistant 页面（`/assistant`）新增专业报告导出能力。Canvas 工具栏点击「📄 Report」打开双面板报告构建器：左侧勾选/排序/备注 8 个章节（封面、摘要、概览、财务分析、产品组合、同业对比、管理层、股权结构），右侧 iframe 实时预览。支持 HTML 下载 + PDF 打印导出。
 > - `[NEW]` **AI 聊天驱动报告生成**：在 Chat 中说 "Generate a report for [银行名]" → 自动切换银行上下文 + 打开报告构建器 + 预选所有章节。后续可通过 "Change the title to ..." / "Export as PDF" 等指令持续控制。这是 §4.4 Inline Chat 业务流融合的核心落地案例。
 > - `[NEW]` **专业报告模版**：自包含 HTML 报告含封面渐变 banner + 目录、分析叙述段落、8 指标卡片、内联 SVG 柱状图（季度收入）+ 折线图（ROE 趋势）、零售/对公产品表、4 家银行同业对比表（色彩编码 ROE/NPL）、管理层头像卡片、股权比例条形图。
 > - **Mock 说明**：报告数据目前全部来自前端 mock（`data/mockBanks.ts`，4 家虚拟银行）。未来接入后端 API 后报告将自动使用真实数据，无需修改报告模版逻辑。
-> - 详见 `neobanker-frontend-MVP-V3/docs/developer-updates.md` 2026-04-26 v1 段。
+> - 详见 `liulian-web/docs/developer-updates.md` 2026-04-26 v1 段。
 
 > **v9 · 增量速读（2026-04-16，前端 chatbot 现代化升级；本批次为 33 任务清单全量交付，所有改动严格限于 chatbot 模块，未触及业务 UI）** — 客户 demo / 路演同事请重点关注：
 > - `[NEW]` **用户气泡左侧三件套（Copy / Edit / Regenerate）**：hover 用户消息时,左侧浮出复制 / 编辑 / 重答按钮。Edit 弹模态框显示"将丢弃 N 条后续消息"明示,⌘/Ctrl+Enter 提交,Esc 取消。提交后旧消息**不物理删除**(`supersededAt` 标记),审计/后端历史完整保留。
@@ -46,7 +46,7 @@
 > - `[NEW]` **斜杠命令系统(17 条)**：通用域 `/summary /rename /clear /pin /expand /collapse /copy /export`;银行域 `/compare /find /attach /persona /region /tier /source /audit /explain /idp`。输入 `/` 即弹自动补全(↑↓ Tab Enter Esc 全键盘)。
 > - `[NEW]` **Cmd+K / Ctrl+K 命令面板**：全局快捷键,模糊匹配 + 分组渲染,支持 ↑↓ Enter Esc;Cmd+/ 在输入框聚焦时切换斜杠菜单。
 > - `[NEW]` **语音输入(Web Speech API)**：浏览器支持时输入框出现 🎙️;录音中按钮"呼吸"动效,interim 转录实时回填输入框,final 后停止;不支持时按钮自动隐藏,无降级提示骚扰。
-> - `[NEW]` **拖拽注入卡片**：页面 🤖 图标现可拖入对话区(`application/x-neobanker-context` 自定义 MIME),拖入时整个对话面板出现强调描边 drop zone;原"点击注入"路径继续可用。
+> - `[NEW]` **拖拽注入卡片**：页面 🤖 图标现可拖入对话区(`application/x-liulian-context` 自定义 MIME),拖入时整个对话面板出现强调描边 drop zone;原"点击注入"路径继续可用。
 > - `[NEW]` **空态启动卡(EmptyStateGuides)**：新会话首屏 4 张引导卡(银行总览 / 对比 / 找卡 / 解释流程),点击即作为首条问题发送。
 > - `[NEW]` **长消息折叠**：单条 assistant > 1400 字符时默认折半 + "展开全文"按钮,避免移动端被一条长答案霸屏。
 > - `[NEW]` **"N 条新消息 ↓" 浮动指示**：用户向上滚动阅读历史时,如有新流式内容到达,底部出现可点击的浮标定位回最新。
@@ -434,7 +434,7 @@ Agent: 根据你的需求（主体=公司/注册地=JP/开户地=HK/需求=多�
 
 | Phase | 范围 | 预计 | 对应支柱 |
 |---|---|---|---|
-| **Phase C — 前端设计系统 + agent UI 透明化** | Neobanker 设计 tokens 统一；thinking 流 / plan DAG / 工具链可视化升级（DeepSeek 风格） | 5–7 天 | 发布 |
+| **Phase C — 前端设计系统 + agent UI 透明化** | LIULIAN 设计 tokens 统一；thinking 流 / plan DAG / 工具链可视化升级（DeepSeek 风格） | 5–7 天 | 发布 |
 | **Phase D — 商业化数据入口 + 金融技能目录** | 结构化文件上传（PDF / Excel / 图片）；金融技能集（参考 BloombergGPT / Morgan Stanley AskResearchGPT）；自动抽取财报字段进数据层 | 2–3 周 | 采集 + 发布 |
 
 ### 4.3 本季度至下季度（Phase E/F/G/H — 4–6 周每一个）
@@ -817,8 +817,8 @@ Agent 同样通过**标准化接口**触发 Pillar 2（"fact-check this claim"�
 > 本节把前面所有"我们能做"的论断，翻译成**具体到页面、具体到按钮、具体到输入框要打什么字、具体到要指给客户看哪个像素**的演示脚本。所有路径都是前端已经跑起来的真实路由（demo-bank 使用 `app/mock/demoBank.ts` fixture，不依赖后端）。同事拿着这一节就能直接演示。
 >
 > **前置准备**（演示前 5 分钟过一遍）：
-> 1. `cd repos/neobanker-frontend-MVP-V3 && npm run dev` — 开 http://127.0.0.1:3000
-> 2. `cd repos/neobanker-agent && uv run uvicorn main:app --reload --port 8000` — 开 agent
+> 1. `cd repos/liulian-web && npm run dev` — 开 http://127.0.0.1:3000
+> 2. `cd repos/liulian-agent && uv run uvicorn main:app --reload --port 8000` — 开 agent
 > 3. 浏览器开到 `http://127.0.0.1:3000/bank-info/demo-bank/overview`
 > 4. 右下角展开 Chatbot（持久在 `ChatPanel`）
 > 5. 若想全程不依赖后端，可只演示前端 demo-bank 路由 + mock context 注入（仍然能看到 InjectContextButton / ContextCard 这类结构）
@@ -939,7 +939,7 @@ Agent 同样通过**标准化接口**触发 Pillar 2（"fact-check this claim"�
 
 - **对应论断**：§1.2 HKMA Sandbox++；§9 Serving Layer 6 audit log
 - **现状**：后端已经按 `conversation_id` 写 session log，字段覆盖 input/output/trace/provider。
-- **演示方式**：演示完任意一条查询后，在终端跑 `tail -50 repos/neobanker-agent/logs/session.jsonl | jq`（或指向 `docs/session-*.jsonl`），把单次 Q&A 的完整结构化 log 投给客户看。
+- **演示方式**：演示完任意一条查询后，在终端跑 `tail -50 repos/liulian-agent/logs/session.jsonl | jq`（或指向 `docs/session-*.jsonl`），把单次 Q&A 的完整结构化 log 投给客户看。
 - **指给客户看**：每条记录里都有 `user_input`、`intent`、`tools_called`、`citations`、`final_answer`、`provider`、`region` —— 这正是 HKMA Sandbox++ 要求的"可被审计"的全部字段。
 - **话术**："把这个 jsonl 打成周度 PDF 给 compliance，就是 HKMA 披露模板 v0。H2（Q4 2026）前做成一键导出。"
 

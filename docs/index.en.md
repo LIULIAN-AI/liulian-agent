@@ -1,4 +1,4 @@
-# Neobanker Agent
+# LIULIAN Agent
 
 AI-powered banking analyst assistant built with FastAPI. Multi-model routing (GLM / Gemini / Anthropic), 5-stage AI pipeline, card injection, 5-level confidence system.
 
@@ -6,8 +6,8 @@ AI-powered banking analyst assistant built with FastAPI. Multi-model routing (GL
 
 ````bash
 # Clone and setup
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv sync
 
 # Run tests

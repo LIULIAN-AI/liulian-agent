@@ -1,13 +1,13 @@
-# Neobanker Agent 文档首页
+# LIULIAN Agent 文档首页
 
-Neobanker Agent 是一个基于 FastAPI 的银行业智能分析助手，支持多模型路由（GLM / Gemini / Anthropic）、5 阶段 AI 流水线、卡片注入、5 级可信度系统。
+LIULIAN Agent 是一个基于 FastAPI 的银行业智能分析助手，支持多模型路由（GLM / Gemini / Anthropic）、5 阶段 AI 流水线、卡片注入、5 级可信度系统。
 
 ## 快速开始
 
 ````bash
 # 克隆并初始化
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv sync
 
 # 运行测试

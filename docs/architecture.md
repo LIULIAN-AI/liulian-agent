@@ -192,7 +192,7 @@ FastAPI 应用入口，负责：
 
 演示模式脚本引擎：
 
-- 通过 `X-Demo-Mode: 1` 请求头或 `NEOBANKER_DEMO_MODE=1` 环境变量激活
+- 通过 `X-Demo-Mode: 1` 请求头或 `LIULIAN_DEMO_MODE=1` 环境变量激活
 - 读取 `fixtures/demo_scenarios.json` 中的预编排场景
 - `DemoScenarioMatcher` 按上下文 + 关键词匹配场景
 - 匹配后按 pipeline 顺序发射 SSE 事件，不走真实 LLM

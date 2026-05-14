@@ -30,9 +30,9 @@
 |---|---|---|---|
 | `config.yaml`（仓库内） | Agent 行为参数（provider/model/timeout/tool call） | 所有环境 | 是 |
 | 进程环境变量（`export` / `.env`） | 接口密钥、数据源、演示开关、CORS、日志等 | 本地开发 | 是（至少核心项） |
-| `/etc/neobanker-agent.env`（服务器） | systemd 启动时注入环境变量 | 服务器部署 | 是（生产推荐） |
+| `/etc/liulian-agent.env`（服务器） | systemd 启动时注入环境变量 | 服务器部署 | 是（生产推荐） |
 | GitHub Actions 密钥（仓库设置） | 部署机 SSH 连接信息 | 自动部署/CD | 是（使用 CD 时） |
-| `neobanker-agent.service` | systemd 服务定义（如何拉起 uvicorn） | 服务器部署 | 是（生产推荐） |
+| `liulian-agent.service` | systemd 服务定义（如何拉起 uvicorn） | 服务器部署 | 是（生产推荐） |
 
 ---
 
@@ -52,8 +52,8 @@ uv --version
 ### 步骤 2：克隆并初始化项目
 
 ```bash
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv venv
 source .venv/bin/activate
 uv sync --all-extras
@@ -72,7 +72,7 @@ export GEMINI_API_KEY=<your-gemini-key>    # CH 部署默认 provider
 export ZHIPUAI_API_KEY=<your-glm-key>     # CN/HK 区域回退
 export AGENT_DATA_SOURCE_MODE=csv
 export AGENT_CSV_DATA_ROOT=import_data/csv_data
-export NEOBANKER_DEMO_MODE=0
+export LIULIAN_DEMO_MODE=0
 export AGENT_CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8080
 export AGENT_DEPLOYMENT_REGION=CH
 export AGENT_GEMINI_BLOCKED_REGIONS=CN,HK
@@ -114,25 +114,25 @@ tail -n 200 logs/runtime/agent.log
 若你之前把 Agent 日志写在 `/workspace/logs`，可以执行一次迁移：
 
 ```bash
-mkdir -p /workspace/repos/neobanker-agent/logs/runtime
-mkdir -p /workspace/repos/neobanker-agent/logs/sessions
+mkdir -p /workspace/repos/liulian-agent/logs/runtime
+mkdir -p /workspace/repos/liulian-agent/logs/sessions
 
 if [ -f /workspace/logs/agent.log ]; then
-  mv /workspace/logs/agent.log /workspace/repos/neobanker-agent/logs/runtime/agent.log
+  mv /workspace/logs/agent.log /workspace/repos/liulian-agent/logs/runtime/agent.log
 fi
 if [ -f /workspace/logs/agent.pid ]; then
-  mv /workspace/logs/agent.pid /workspace/repos/neobanker-agent/logs/runtime/agent.pid
+  mv /workspace/logs/agent.pid /workspace/repos/liulian-agent/logs/runtime/agent.pid
 fi
 
-find /workspace/repos/neobanker-agent/logs -maxdepth 1 -type f -name '*.jsonl' -exec mv {} /workspace/repos/neobanker-agent/logs/sessions/ \;
+find /workspace/repos/liulian-agent/logs -maxdepth 1 -type f -name '*.jsonl' -exec mv {} /workspace/repos/liulian-agent/logs/sessions/ \;
 
-ln -sfn /workspace/repos/neobanker-agent/logs/runtime/agent.log /workspace/logs/agent.log
-ln -sfn /workspace/repos/neobanker-agent/logs/runtime/agent.pid /workspace/logs/agent.pid
+ln -sfn /workspace/repos/liulian-agent/logs/runtime/agent.log /workspace/logs/agent.log
+ln -sfn /workspace/repos/liulian-agent/logs/runtime/agent.pid /workspace/logs/agent.pid
 ```
 
 > 迁移后，开发环境统一约定：  
-> - 运行日志：`neobanker-agent/logs/runtime/agent.log`  
-> - 会话日志：`neobanker-agent/logs/sessions/<conversation_id>.jsonl`
+> - 运行日志：`liulian-agent/logs/runtime/agent.log`  
+> - 会话日志：`liulian-agent/logs/sessions/<conversation_id>.jsonl`
 
 ---
 
@@ -149,9 +149,9 @@ ln -sfn /workspace/repos/neobanker-agent/logs/runtime/agent.pid /workspace/logs/
 | `SSH_USERNAME` | SSH 用户名 |
 | `DEPLOY_SSH_KEY` | 部署私钥 |
 
-### 步骤 2：在服务器写 `/etc/neobanker-agent.env`
+### 步骤 2：在服务器写 `/etc/liulian-agent.env`
 
-完整变量清单及 `sudo tee` 命令模板见 [`deployment.md` §0](deployment.md#etcneobanker-agentenv-完整变量清单)。各变量含义见本文 [§7](#7-llm-与鉴权配置逐项说明)。
+完整变量清单及 `sudo tee` 命令模板见 [`deployment.md` §0](deployment.md#etcliulian-agentenv-完整变量清单)。各变量含义见本文 [§7](#7-llm-与鉴权配置逐项说明)。
 
 ### 步骤 3：确保服务器上的 uv 可用（官方安装器）
 
@@ -164,17 +164,17 @@ uv --version
 ### 步骤 4：安装/启用 systemd 服务
 
 ```bash
-cd ~/neobanker/agent
+cd ~/liulian/agent
 uv venv
 source .venv/bin/activate
 uv sync --all-extras
 playwright install chromium
 
-sudo cp neobanker-agent.service /etc/systemd/system/
+sudo cp liulian-agent.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable neobanker-agent
-sudo systemctl restart neobanker-agent
-sudo systemctl status neobanker-agent --no-pager
+sudo systemctl enable liulian-agent
+sudo systemctl restart liulian-agent
+sudo systemctl status liulian-agent --no-pager
 ```
 
 ### 步骤 5：健康检查
@@ -193,7 +193,7 @@ curl -sS http://127.0.0.1:8000/health | jq .
 - 进程崩溃自动拉起（`Restart=always`）
 - 机器重启后自动启动
 - 统一服务管理（`start/stop/restart/status`）
-- 统一日志（`journalctl -u neobanker-agent`）
+- 统一日志（`journalctl -u liulian-agent`）
 
 注意：`systemctl` 管理的服务本体仍是 **uvicorn**，不是别的进程模型。
 
@@ -203,8 +203,8 @@ curl -sS http://127.0.0.1:8000/health | jq .
 
 ### 全局开关（环境变量）
 
-- `NEOBANKER_DEMO_MODE=1`：开启脚本化 demo 回复（不走真实 LLM）
-- `NEOBANKER_DEMO_MODE=0`：关闭 demo，走真实模型链路
+- `LIULIAN_DEMO_MODE=1`：开启脚本化 demo 回复（不走真实 LLM）
+- `LIULIAN_DEMO_MODE=0`：关闭 demo，走真实模型链路
 
 ### 单次请求开关（请求头）
 
@@ -256,7 +256,7 @@ curl -sS http://127.0.0.1:8000/health | jq .
 | `ZHIPUAI_API_KEY` | GLM Key（CN/HK 区域 provider） |
 | `GLM_API_KEY` | GLM 兼容别名（后备读取） |
 | `ZHIPUAI_BASE_URL` | GLM base URL 覆盖（可选） |
-| `NEOBANKER_PRESENTATION_KEY` | 演示/展示 API 鉴权 Key（`/presentation/*` 端点使用） |
+| `LIULIAN_PRESENTATION_KEY` | 演示/展示 API 鉴权 Key（`/presentation/*` 端点使用） |
 | `AGENT_DEPLOYMENT_REGION` | 部署区域（如 `HK`） |
 | `AGENT_GEMINI_BLOCKED_REGIONS` | Gemini 禁用区域列表（默认 `CN,HK`） |
 
@@ -339,8 +339,8 @@ docker run -d --name my-ubuntu-dev \
 docker port my-ubuntu-dev
 
 # 容器内启动服务
-docker exec my-ubuntu-dev bash -lc “cd /workspace/repos/neobanker-frontend-MVP-V3 && npm run dev”
-docker exec my-ubuntu-dev bash -lc “cd /workspace/repos/neobanker-agent && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000”
+docker exec my-ubuntu-dev bash -lc “cd /workspace/repos/liulian-web && npm run dev”
+docker exec my-ubuntu-dev bash -lc “cd /workspace/repos/liulian-agent && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000”
 ```
 
 主机浏览器访问 `http://127.0.0.1:3000` 即可使用前端。
@@ -351,10 +351,10 @@ docker exec my-ubuntu-dev bash -lc “cd /workspace/repos/neobanker-agent && uv 
 
 - [ ] `uv` 可执行且在 PATH
 - [ ] `playwright install chromium` 已执行（`web_search` 在线搜索依赖 Chromium 无头浏览器）
-- [ ] `/etc/neobanker-agent.env` 已创建且 Key 非空
+- [ ] `/etc/liulian-agent.env` 已创建且 Key 非空
 - [ ] `AGENT_DATA_SOURCE_MODE` 与你当前阶段一致（建议 `csv`）
 - [ ] `AGENT_CSV_DATA_ROOT` 路径真实存在
 - [ ] `AGENT_CORS_ALLOWED_ORIGINS` 包含前端地址
-- [ ] `NEOBANKER_DEMO_MODE` 按环境设置为 `0` 或 `1`
-- [ ] `neobanker-agent.service` 已 enable，`systemctl status` 正常
+- [ ] `LIULIAN_DEMO_MODE` 按环境设置为 `0` 或 `1`
+- [ ] `liulian-agent.service` 已 enable，`systemctl status` 正常
 - [ ] `/health` 返回正常

@@ -1,14 +1,14 @@
-# Neobanker Agent systemd service
-# Install: sudo cp neobanker-agent.service /etc/systemd/system/
-#          sudo systemctl daemon-reload && sudo systemctl enable neobanker-agent
+# LIULIAN agent service systemd service
+# Install: sudo cp liulian-agent.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable liulian-agent
 #
 # Before installing, replace:
 #   <DEPLOY_USER>  — the user running the agent (e.g. wenjixu)
-#   <AGENT_DIR>    — absolute path to the agent repo (e.g. /home/wenjixu/neobanker/agent)
-#   create /etc/neobanker-agent.env with GEMINI_API_KEY, AGENT_INTERNAL_KEY, etc.
+#   <AGENT_DIR>    — absolute path to the agent repo (e.g. /home/<user>/liulian/liulian-agent)
+#   create /etc/liulian-agent.env with GEMINI_API_KEY, AGENT_INTERNAL_KEY, etc.
 
 [Unit]
-Description=Neobanker Agent (FastAPI)
+Description=LIULIAN agent service (FastAPI)
 After=network.target
 
 [Service]
@@ -19,7 +19,7 @@ ExecStart=<AGENT_DIR>/.venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000
 Restart=always
 RestartSec=5
 Environment=PYTHONUNBUFFERED=1
-EnvironmentFile=-/etc/neobanker-agent.env
+EnvironmentFile=-/etc/liulian-agent.env
 
 [Install]
 WantedBy=multi-user.target

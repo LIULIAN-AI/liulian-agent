@@ -59,7 +59,7 @@ def detect_shortcut_intent(query: str) -> ShortcutResult | None:
     if _GREETING_PATTERN.match(normalized) or _GREETING_WITH_TAIL_PATTERN.match(normalized):
         return ShortcutResult(
             reply=(
-                "你好！我是 Neobanker 助手，可以帮你查询银行资料、产品、财务数据、"
+                "你好！我是 LIULIAN 助手，可以帮你查询银行资料、产品、财务数据、"
                 "管理层信息与近期新闻。直接问我即可。"
             ),
             suggestions=list(_DEFAULT_SUGGESTIONS),

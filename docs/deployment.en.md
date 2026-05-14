@@ -12,11 +12,11 @@ Before deploying, complete the full checklist in: [`Environment Setup`](environm
 
 | # | Action | Details | Verify |
 |---|--------|---------|--------|
-| A1 | Create/update `/etc/neobanker-agent.env` | Fill in all API keys and runtime params | `cat /etc/neobanker-agent.env \| grep -c '='` |
+| A1 | Create/update `/etc/liulian-agent.env` | Fill in all API keys and runtime params | `cat /etc/liulian-agent.env \| grep -c '='` |
 | A2 | Install `uv` (official installer) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | `uv --version` |
 | A3 | Install Playwright Chromium | `playwright install chromium` (needed for web search) | `ls ~/.cache/ms-playwright/chromium*` |
-| A4 | Install/enable systemd service | `sudo cp neobanker-agent.service /etc/systemd/system/ && sudo systemctl enable neobanker-agent` | `systemctl status neobanker-agent` |
-| A5 | Create log directories | `mkdir -p ~/neobanker/agent/logs/{runtime,sessions}` | `ls ~/neobanker/agent/logs/` |
+| A4 | Install/enable systemd service | `sudo cp liulian-agent.service /etc/systemd/system/ && sudo systemctl enable liulian-agent` | `systemctl status liulian-agent` |
+| A5 | Create log directories | `mkdir -p ~/liulian/agent/logs/{runtime,sessions}` | `ls ~/liulian/agent/logs/` |
 | A6 | CSV data directory in place | Ensure `AGENT_CSV_DATA_ROOT` dir exists with data | `ls $AGENT_CSV_DATA_ROOT/*.csv \| wc -l` |
 
 ### GitHub Repository Settings
@@ -33,7 +33,7 @@ Before deploying, complete the full checklist in: [`Environment Setup`](environm
 | F1 | Create `.env.local` | Fill in `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_AGENT_BASE_URL` | `npm run build` succeeds |
 | F2 | Configure reverse proxy | Point domain to Next.js port 3000 (Nginx/Caddy) | `curl -I https://your-domain/homepage` |
 
-### Full `/etc/neobanker-agent.env` Variables
+### Full `/etc/liulian-agent.env` Variables
 
 ```bash
 # ── Required (service won't start) ──
@@ -42,18 +42,18 @@ GEMINI_API_KEY=<Gemini primary API key (CH deployment default)>
 
 # ── Recommended (feature completeness) ──
 ZHIPUAI_API_KEY=<GLM API key (CN/HK regional provider)>
-NEOBANKER_PRESENTATION_KEY=<presentation API auth key>
+LIULIAN_PRESENTATION_KEY=<presentation API auth key>
 AGENT_DATA_SOURCE_MODE=csv
-AGENT_CSV_DATA_ROOT=/home/<user>/neobanker/agent/import_data/csv_data
+AGENT_CSV_DATA_ROOT=/home/<user>/liulian/agent/import_data/csv_data
 AGENT_CORS_ALLOWED_ORIGINS=https://<your-frontend-domain>
 AGENT_DEPLOYMENT_REGION=CH
 AGENT_GEMINI_BLOCKED_REGIONS=CN,HK
 
 # ── Optional (have defaults) ──
-NEOBANKER_DEMO_MODE=0
+LIULIAN_DEMO_MODE=0
 AGENT_SESSION_LOG_ENABLED=1
-AGENT_SESSION_LOG_DIR=/home/<user>/neobanker/agent/logs/sessions
-AGENT_ERROR_LOG_PATH=/home/<user>/neobanker/agent/logs/runtime/agent-errors.jsonl
+AGENT_SESSION_LOG_DIR=/home/<user>/liulian/agent/logs/sessions
+AGENT_ERROR_LOG_PATH=/home/<user>/liulian/agent/logs/runtime/agent-errors.jsonl
 AGENT_ENABLE_SWAGGER=false
 ```
 
@@ -64,12 +64,12 @@ AGENT_ENABLE_SWAGGER=false
 ## Automated (neoctl)
 
 ```bash
-# From neobanker_platform directory
+# From liulian_platform directory
 cd neoctl && uv sync
 uv run neoctl deploy agent
 ```
 
-See the [neoctl documentation](https://github.com/neo-banker/neobanker-agent) for full deployment tool usage.
+See the [neoctl documentation](https://github.com/liulian-ai/liulian-agent) for full deployment tool usage.
 
 ## Manual Deployment
 
@@ -100,7 +100,7 @@ Deployment policy:
 
 ### 2. Prepare server environment variables
 
-Create `/etc/neobanker-agent.env` — see [§0 full variable list](#full-etcneobanker-agentenv-variables) above for the complete template. This file is loaded by `neobanker-agent.service` through `EnvironmentFile=-/etc/neobanker-agent.env`.
+Create `/etc/liulian-agent.env` — see [§0 full variable list](#full-etcliulian-agentenv-variables) above for the complete template. This file is loaded by `liulian-agent.service` through `EnvironmentFile=-/etc/liulian-agent.env`.
 
 ### 3. Deploy code + service
 
@@ -109,7 +109,7 @@ Create `/etc/neobanker-agent.env` — see [§0 full variable list](#full-etcneob
 ssh -p 10022 user@app-server-ip
 
 # 2. Clone or pull latest code
-cd ~/neobanker/agent
+cd ~/liulian/agent
 git pull origin main
 
 # 3. Install dependencies
@@ -122,17 +122,17 @@ cat config.yaml
 uv run pytest -v
 
 # 6. Install systemd service (first time only)
-sudo cp neobanker-agent.service /etc/systemd/system/
+sudo cp liulian-agent.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable neobanker-agent
+sudo systemctl enable liulian-agent
 
 # 7. Restart service
-sudo systemctl restart neobanker-agent
+sudo systemctl restart liulian-agent
 
 # 8. Verify
 sleep 3
 curl -f http://localhost:8000/health
-sudo systemctl status neobanker-agent
+sudo systemctl status liulian-agent
 ```
 
 ### Why `systemctl` instead of `uv run uvicorn ... &` in deploy?
@@ -150,7 +150,7 @@ See [`environment-setup.en.md` §2](environment-setup.en.md#2-local-setup).
 curl -s http://localhost:8000/health | jq .
 
 # Optional: inspect logs for fallback behavior / API errors
-sudo journalctl -u neobanker-agent -n 200 --no-pager
+sudo journalctl -u liulian-agent -n 200 --no-pager
 ```
 
 ### 5. Verify region policy behavior
@@ -178,9 +178,9 @@ Expected behavior:
 
 | Problem | Solution |
 |---------|----------|
-| Health check fails | Check `sudo journalctl -u neobanker-agent -n 50` |
-| GLM auth error | Verify `ZHIPUAI_API_KEY` in `/etc/neobanker-agent.env`, then restart service |
-| Gemini auth error | Verify `GEMINI_API_KEY` in `/etc/neobanker-agent.env`, then restart service |
+| Health check fails | Check `sudo journalctl -u liulian-agent -n 50` |
+| GLM auth error | Verify `ZHIPUAI_API_KEY` in `/etc/liulian-agent.env`, then restart service |
+| Gemini auth error | Verify `GEMINI_API_KEY` in `/etc/liulian-agent.env`, then restart service |
 | `utf-8 ... surrogates not allowed` | Re-export key envs (`ZHIPUAI_API_KEY` / `GEMINI_API_KEY`) using plain UTF-8/ASCII text, then restart service |
 | `All connection attempts failed` from db lookup | Set `AGENT_DATA_SOURCE_MODE=csv` and confirm `AGENT_CSV_DATA_ROOT` points to existing CSV directory |
 | Gemini rate limit / quota | Agent tries `llm.fallback_models` within Gemini, then region policy may fall back to GLM |

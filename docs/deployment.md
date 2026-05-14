@@ -12,11 +12,11 @@
 
 | # | 操作 | 详细说明 | 验证方式 |
 |---|------|---------|---------|
-| A1 | 创建/更新 `/etc/neobanker-agent.env` | 填入所有 API Key 和运行参数 | `cat /etc/neobanker-agent.env \| grep -c '='` |
+| A1 | 创建/更新 `/etc/liulian-agent.env` | 填入所有 API Key 和运行参数 | `cat /etc/liulian-agent.env \| grep -c '='` |
 | A2 | 安装 `uv`（官方安装器） | `curl -LsSf https://astral.sh/uv/install.sh \| sh` | `uv --version` |
 | A3 | 安装 Playwright Chromium | `playwright install chromium`（在线搜索依赖） | `ls ~/.cache/ms-playwright/chromium*` |
-| A4 | 安装/启用 systemd 服务 | `sudo cp neobanker-agent.service /etc/systemd/system/ && sudo systemctl enable neobanker-agent` | `systemctl status neobanker-agent` |
-| A5 | 创建日志目录 | `mkdir -p ~/neobanker/agent/logs/{runtime,sessions}` | `ls ~/neobanker/agent/logs/` |
+| A4 | 安装/启用 systemd 服务 | `sudo cp liulian-agent.service /etc/systemd/system/ && sudo systemctl enable liulian-agent` | `systemctl status liulian-agent` |
+| A5 | 创建日志目录 | `mkdir -p ~/liulian/agent/logs/{runtime,sessions}` | `ls ~/liulian/agent/logs/` |
 | A6 | CSV 数据目录就位 | 确保 `AGENT_CSV_DATA_ROOT` 指向的目录存在且有数据 | `ls $AGENT_CSV_DATA_ROOT/*.csv \| wc -l` |
 
 ### GitHub 仓库设置
@@ -33,7 +33,7 @@
 | F1 | 创建 `.env.local` | 填入 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`、`CLERK_SECRET_KEY`、`NEXT_PUBLIC_AGENT_BASE_URL` | `npm run build` 成功 |
 | F2 | 配置反向代理（Nginx 等） | 将域名指向 Next.js 的 3000 端口 | `curl -I https://your-domain/homepage` |
 
-### `/etc/neobanker-agent.env` 完整变量清单
+### `/etc/liulian-agent.env` 完整变量清单
 
 ```bash
 # ── 必填（服务无法启动） ──
@@ -42,18 +42,18 @@ GEMINI_API_KEY=<Gemini 主 API key（CH 部署默认 provider）>
 
 # ── 推荐填写（功能完整性） ──
 ZHIPUAI_API_KEY=<GLM API key（CN/HK 区域 provider）>
-NEOBANKER_PRESENTATION_KEY=<演示/展示 API 鉴权 key>
+LIULIAN_PRESENTATION_KEY=<演示/展示 API 鉴权 key>
 AGENT_DATA_SOURCE_MODE=csv
-AGENT_CSV_DATA_ROOT=/home/<user>/neobanker/agent/import_data/csv_data
+AGENT_CSV_DATA_ROOT=/home/<user>/liulian/agent/import_data/csv_data
 AGENT_CORS_ALLOWED_ORIGINS=https://<your-frontend-domain>
 AGENT_DEPLOYMENT_REGION=CH
 AGENT_GEMINI_BLOCKED_REGIONS=CN,HK
 
 # ── 可选（有默认值） ──
-NEOBANKER_DEMO_MODE=0
+LIULIAN_DEMO_MODE=0
 AGENT_SESSION_LOG_ENABLED=1
-AGENT_SESSION_LOG_DIR=/home/<user>/neobanker/agent/logs/sessions
-AGENT_ERROR_LOG_PATH=/home/<user>/neobanker/agent/logs/runtime/agent-errors.jsonl
+AGENT_SESSION_LOG_DIR=/home/<user>/liulian/agent/logs/sessions
+AGENT_ERROR_LOG_PATH=/home/<user>/liulian/agent/logs/runtime/agent-errors.jsonl
 AGENT_ENABLE_SWAGGER=false
 ```
 
@@ -64,7 +64,7 @@ AGENT_ENABLE_SWAGGER=false
 ## 自动部署（neoctl）
 
 ```bash
-# 在 neobanker_platform 目录下
+# 在 liulian_platform 目录下
 cd neoctl && uv sync
 uv run neoctl deploy agent
 ```
@@ -91,7 +91,7 @@ uv run neoctl deploy agent
 
 ### 2) 服务器环境变量文件
 
-创建 `/etc/neobanker-agent.env`，完整变量清单见[上方 §0](#etcneobanker-agentenv-完整变量清单)。
+创建 `/etc/liulian-agent.env`，完整变量清单见[上方 §0](#etcliulian-agentenv-完整变量清单)。
 
 ### 3) 代码与服务部署
 
@@ -99,18 +99,18 @@ uv run neoctl deploy agent
 # SSH 到服务器
 ssh -p 10022 user@app-server-ip
 
-cd ~/neobanker/agent
+cd ~/liulian/agent
 git pull origin main
 uv sync
 
 # 首次安装 systemd
-sudo cp neobanker-agent.service /etc/systemd/system/
+sudo cp liulian-agent.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable neobanker-agent
+sudo systemctl enable liulian-agent
 
 # 重启
-sudo systemctl restart neobanker-agent
-sudo systemctl status neobanker-agent --no-pager
+sudo systemctl restart liulian-agent
+sudo systemctl status liulian-agent --no-pager
 ```
 
 ### 4) 健康检查
@@ -153,7 +153,7 @@ curl -sS http://127.0.0.1:8000/health | jq .
 
 | 问题 | 处理 |
 |---|---|
-| `/health` 异常 | `journalctl -u neobanker-agent -n 100 --no-pager` |
+| `/health` 异常 | `journalctl -u liulian-agent -n 100 --no-pager` |
 | GLM 鉴权失败 | 检查 `ZHIPUAI_API_KEY` 并重启服务 |
 | Gemini 报区域限制 | 检查 `AGENT_DEPLOYMENT_REGION` 与 `AGENT_GEMINI_BLOCKED_REGIONS` |
 | `utf-8 ... surrogates not allowed` | 重新导出 API Key（纯 UTF-8 文本） |

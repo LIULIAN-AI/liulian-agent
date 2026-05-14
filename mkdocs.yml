@@ -1,7 +1,7 @@
-site_name: Neobanker Agent
+site_name: LIULIAN Agent
 site_description: AI-powered banking assistant agent documentation
-repo_url: https://github.com/neo-banker/neobanker-agent
-repo_name: neo-banker/neobanker-agent
+repo_url: https://github.com/liulian-ai/liulian-agent
+repo_name: liulian-ai/liulian-agent
 
 theme:
   name: material

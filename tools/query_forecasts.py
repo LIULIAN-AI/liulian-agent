@@ -1,4 +1,4 @@
-"""query_forecasts — replace neobanker's db_reader for the forecasting domain.
+"""query_forecasts — replace liulian's db_reader for the forecasting domain.
 
 Calls liulian-api `/forecasts` with filter pushdown. Returns a compact
 summary the LLM can reason about, not the raw quantile arrays (per

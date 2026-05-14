@@ -146,10 +146,10 @@ _redoc_url = "/redoc" if _swagger_enabled() else None
 _openapi_url = "/openapi.json" if _swagger_enabled() else None
 
 app = FastAPI(
-    title="Neobanker Agent",
+    title="LIULIAN Agent",
     version="0.1.0",
     description=(
-        "Neobanker Agent API — chat, settings, audit logs.\n\n"
+        "LIULIAN Agent API — chat, settings, audit logs.\n\n"
         "Tier-aware: pass `X-User-Tier: retail|enterprise` to differentiate response style."
     ),
     lifespan=lifespan,
@@ -204,10 +204,10 @@ async def welcome():
                 <html>
                     <head>
                         <meta charset="utf-8" />
-                        <title>Neobanker Agent</title>
+                        <title>LIULIAN Agent</title>
                     </head>
                     <body style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; padding:2rem;">
-                        <h1>Neobanker Agent</h1>
+                        <h1>LIULIAN Agent</h1>
                         <p>Welcome — the agent HTTP server is running.</p>
                         <p>Version: {app.version}</p>
                         <p>Try the health endpoint: <a href="/health">/health</a></p>

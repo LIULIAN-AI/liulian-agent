@@ -283,7 +283,7 @@ def _live_response(
 
 @router.post(
     "/agent/chat",
-    summary="Chat with the Neobanker agent",
+    summary="Chat with the LIULIAN agent",
     description=(
         "Send a user message and receive a streamed SSE response. "
         "Events include `trace`, `chunk`, `references`, `reliability`, "
@@ -310,7 +310,7 @@ async def chat(
         default=None, description="Web search policy: always, fallback, or ask"
     ),
 ) -> StreamingResponse:
-    demo_active = _is_truthy(x_demo_mode) or _is_truthy(os.getenv("NEOBANKER_DEMO_MODE"))
+    demo_active = _is_truthy(x_demo_mode) or _is_truthy(os.getenv("LIULIAN_DEMO_MODE"))
     if demo_active:
         accept_language = http_request.headers.get("accept-language", "").strip() or None
         return _demo_response(request, locale=accept_language)

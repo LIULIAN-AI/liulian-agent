@@ -29,7 +29,7 @@ def _build_app_config(provider: str = "glm") -> AppConfig:
             timeout_seconds=60,
         ),
         spring_boot=SpringBootConfig(base_url="http://localhost:8080", internal_api_key="test-key"),
-        presentation=PresentationConfig(passkey_env="NEOBANKER_PRESENTATION_KEY"),
+        presentation=PresentationConfig(passkey_env="LIULIAN_PRESENTATION_KEY"),
     )
 
 

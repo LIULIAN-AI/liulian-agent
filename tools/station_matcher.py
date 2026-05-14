@@ -1,4 +1,4 @@
-"""station_matcher — replace neobanker's bank_matcher.
+"""station_matcher — replace liulian's bank_matcher.
 
 Fuzzy-matches user-typed station names against the manifest's
 station catalog. Handles common typos, prefix-matching, and a

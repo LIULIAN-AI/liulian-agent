@@ -187,7 +187,7 @@ Mandatory rules across the frontend / backend / agent repos. Full index at `stan
 
 > ⚠ Legacy terms **IDP** (Integrated Data Platform), **DRP** (Data Refinery Platform), and **Smart Analyst Desktop** are deprecated. All new content must use **Creuset Studio / 璞炼** (data platform) and **Résonance Studio / 灵犀** (AI workstation).
 
-> 📦 **Creuset Studio has moved to its own repo** — All data platform design, prototypes, and documentation are now maintained in [`neo-banker/creuset-studio`](https://github.com/neo-banker/creuset-studio). References in this repo (§8 roadmap, §9 three-pillar architecture, naming docs) are kept as context.
+> 📦 **Creuset Studio has moved to its own repo** — All data platform design, prototypes, and documentation are now maintained in [`liulian-ai/creuset-studio`](https://github.com/liulian-ai/creuset-studio). References in this repo (§8 roadmap, §9 three-pillar architecture, naming docs) are kept as context.
 
 ---
 

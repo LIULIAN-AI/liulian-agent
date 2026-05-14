@@ -44,7 +44,7 @@ class SpringBootConfig:
 
 @dataclass
 class PresentationConfig:
-    passkey_env: str = "NEOBANKER_PRESENTATION_KEY"
+    passkey_env: str = "LIULIAN_PRESENTATION_KEY"
 
 
 @dataclass
@@ -205,6 +205,6 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
             internal_api_key=_resolve_env_vars(raw["spring_boot"]["internal_api_key"], env_lookup),
         ),
         presentation=PresentationConfig(
-            passkey_env=presentation_raw.get("passkey_env") or "NEOBANKER_PRESENTATION_KEY",
+            passkey_env=presentation_raw.get("passkey_env") or "LIULIAN_PRESENTATION_KEY",
         ),
     )

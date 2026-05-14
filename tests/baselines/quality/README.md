@@ -24,7 +24,7 @@
 
 ```bash
 docker exec my-ubuntu-dev bash -lc '
-  cd /workspace/repos/neobanker-agent
+  cd /workspace/repos/liulian-agent
   uv run bandit -r agent -f json -o tests/baselines/quality/bandit.json --severity-level low
   uv run pip-audit --format=json --output=tests/baselines/quality/pip-audit.json
 '

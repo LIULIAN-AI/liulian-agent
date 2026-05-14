@@ -1,1 +1,1 @@
-# Local telemetry helpers for Neobanker agent runtime.
+# Local telemetry helpers for LIULIAN agent runtime.

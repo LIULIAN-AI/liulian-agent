@@ -1,12 +1,12 @@
-# Neobanker Agent
+# LIULIAN Agent
 
 AI-powered banking assistant built with FastAPI, GLM-first routing, Gemini fallback, and CSV-first data lookup.
 
 ## Quick Start
 
 ```bash
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv sync
 uv run uvicorn main:app --reload --port 8000
 curl http://localhost:8000/health

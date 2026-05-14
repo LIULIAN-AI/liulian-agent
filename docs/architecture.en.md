@@ -192,7 +192,7 @@ Frontend context injection handler:
 
 Demo mode script engine:
 
-- Activated via `X-Demo-Mode: 1` request header or `NEOBANKER_DEMO_MODE=1` env var
+- Activated via `X-Demo-Mode: 1` request header or `LIULIAN_DEMO_MODE=1` env var
 - Reads pre-orchestrated scenarios from `fixtures/demo_scenarios.json`
 - `DemoScenarioMatcher` matches scenarios by context + keywords
 - On match, emits SSE events in pipeline order without real LLM calls

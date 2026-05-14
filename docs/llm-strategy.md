@@ -58,7 +58,7 @@
 
 ## Demo 模式
 
-当 `NEOBANKER_DEMO_MODE=1`（或请求头 `X-Demo-Mode: 1`）时，聊天接口返回脚本化 demo 响应，不调用外部 LLM API。
+当 `LIULIAN_DEMO_MODE=1`（或请求头 `X-Demo-Mode: 1`）时，聊天接口返回脚本化 demo 响应，不调用外部 LLM API。
 
 ## 英文副本
 

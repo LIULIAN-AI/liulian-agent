@@ -8,9 +8,9 @@ This page is the English duplicate of `environment-setup.md`.
 |---|---|---|
 | `config.yaml` | Core runtime behavior (provider/model/tool limits/timeouts) | Yes |
 | Process env vars (`export`, `.env`) | API keys, datasource mode, demo switch, CORS, logs | Yes |
-| `/etc/neobanker-agent.env` | Production env injection for systemd service | Yes (server) |
+| `/etc/liulian-agent.env` | Production env injection for systemd service | Yes (server) |
 | GitHub Actions Secrets | SSH deploy connectivity | Yes (CD) |
-| `neobanker-agent.service` | Service lifecycle on server | Yes (prod recommended) |
+| `liulian-agent.service` | Service lifecycle on server | Yes (prod recommended) |
 
 ## 2) Local setup
 
@@ -19,8 +19,8 @@ apt install -y jq net-tools iproute2
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv venv
 source .venv/bin/activate
 uv sync --all-extras
@@ -35,7 +35,7 @@ export ZHIPUAI_API_KEY=<glm-key>      # CN/HK regional fallback
 export AGENT_DATA_SOURCE_MODE=csv
 export AGENT_CSV_DATA_ROOT=import_data/csv_data
 export AGENT_CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:8080
-export NEOBANKER_DEMO_MODE=0
+export LIULIAN_DEMO_MODE=0
 export AGENT_SESSION_LOG_ENABLED=1
 export AGENT_SESSION_LOG_DIR=logs/sessions
 
@@ -68,25 +68,25 @@ tail -n 200 logs/runtime/agent.log
 
 ## 3) Server setup
 
-Create `/etc/neobanker-agent.env` — see [`deployment.en.md` §0](deployment.en.md#full-etcneobanker-agentenv-variables) for the full variable list and `sudo tee` template.
+Create `/etc/liulian-agent.env` — see [`deployment.en.md` §0](deployment.en.md#full-etcliulian-agentenv-variables) for the full variable list and `sudo tee` template.
 
 Install service:
 
 ```bash
-cd ~/neobanker/agent
+cd ~/liulian/agent
 uv venv
 source .venv/bin/activate
 uv sync --all-extras
-sudo cp neobanker-agent.service /etc/systemd/system/
+sudo cp liulian-agent.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable neobanker-agent
-sudo systemctl restart neobanker-agent
-sudo systemctl status neobanker-agent --no-pager
+sudo systemctl enable liulian-agent
+sudo systemctl restart liulian-agent
+sudo systemctl status liulian-agent --no-pager
 ```
 
 ## 4) Demo mode behavior
 
-- `NEOBANKER_DEMO_MODE=1` enables scripted demo responses globally.
+- `LIULIAN_DEMO_MODE=1` enables scripted demo responses globally.
 - `X-Demo-Mode: 1` enables demo mode per request.
 
 ## 5) Region policy behavior
@@ -144,8 +144,8 @@ docker run -d --name my-ubuntu-dev \
 docker port my-ubuntu-dev
 
 # Start services inside container
-docker exec my-ubuntu-dev bash -lc "cd /workspace/repos/neobanker-frontend-MVP-V3 && npm run dev"
-docker exec my-ubuntu-dev bash -lc "cd /workspace/repos/neobanker-agent && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000"
+docker exec my-ubuntu-dev bash -lc "cd /workspace/repos/liulian-web && npm run dev"
+docker exec my-ubuntu-dev bash -lc "cd /workspace/repos/liulian-agent && uv run uvicorn main:app --reload --host 0.0.0.0 --port 8000"
 ```
 
 Access frontend from host browser at `http://127.0.0.1:3000`.
@@ -153,18 +153,18 @@ Access frontend from host browser at `http://127.0.0.1:3000`.
 ## 9) One-time migration from `/workspace/logs`
 
 ```bash
-mkdir -p /workspace/repos/neobanker-agent/logs/runtime
-mkdir -p /workspace/repos/neobanker-agent/logs/sessions
+mkdir -p /workspace/repos/liulian-agent/logs/runtime
+mkdir -p /workspace/repos/liulian-agent/logs/sessions
 
 if [ -f /workspace/logs/agent.log ]; then
-  mv /workspace/logs/agent.log /workspace/repos/neobanker-agent/logs/runtime/agent.log
+  mv /workspace/logs/agent.log /workspace/repos/liulian-agent/logs/runtime/agent.log
 fi
 if [ -f /workspace/logs/agent.pid ]; then
-  mv /workspace/logs/agent.pid /workspace/repos/neobanker-agent/logs/runtime/agent.pid
+  mv /workspace/logs/agent.pid /workspace/repos/liulian-agent/logs/runtime/agent.pid
 fi
 
-find /workspace/repos/neobanker-agent/logs -maxdepth 1 -type f -name '*.jsonl' -exec mv {} /workspace/repos/neobanker-agent/logs/sessions/ \;
+find /workspace/repos/liulian-agent/logs -maxdepth 1 -type f -name '*.jsonl' -exec mv {} /workspace/repos/liulian-agent/logs/sessions/ \;
 
-ln -sfn /workspace/repos/neobanker-agent/logs/runtime/agent.log /workspace/logs/agent.log
-ln -sfn /workspace/repos/neobanker-agent/logs/runtime/agent.pid /workspace/logs/agent.pid
+ln -sfn /workspace/repos/liulian-agent/logs/runtime/agent.log /workspace/logs/agent.log
+ln -sfn /workspace/repos/liulian-agent/logs/runtime/agent.pid /workspace/logs/agent.pid
 ```

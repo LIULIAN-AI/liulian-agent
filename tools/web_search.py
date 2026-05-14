@@ -65,7 +65,7 @@ async def _search_wikipedia(query: str, limit: int) -> list[dict[str, Any]]:
         "utf8": "1",
     }
     async with httpx.AsyncClient(timeout=8.0, follow_redirects=True) as client:
-        resp = await client.get(url, params=params, headers={"User-Agent": "neobanker-agent/1.0"})
+        resp = await client.get(url, params=params, headers={"User-Agent": "liulian-agent/1.0"})
         resp.raise_for_status()
         hits = resp.json().get("query", {}).get("search", []) or []
     results = []
@@ -87,7 +87,7 @@ async def _search_duckduckgo(query: str, limit: int) -> list[dict[str, Any]]:
         ia = await client.get(
             "https://api.duckduckgo.com/",
             params={"q": query, "format": "json", "no_html": "1", "skip_disambig": "1"},
-            headers={"User-Agent": "neobanker-agent/1.0"},
+            headers={"User-Agent": "liulian-agent/1.0"},
         )
         results: list[dict[str, Any]] = []
         try:
@@ -119,7 +119,7 @@ async def _search_duckduckgo(query: str, limit: int) -> list[dict[str, Any]]:
         html_resp = await client.get(
             "https://html.duckduckgo.com/html/",
             params={"q": query},
-            headers={"User-Agent": "Mozilla/5.0 (compatible; neobanker-agent/1.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; liulian-agent/1.0)"},
         )
         html_resp.raise_for_status()
         page = html_resp.text

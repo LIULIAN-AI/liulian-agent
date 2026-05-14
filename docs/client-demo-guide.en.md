@@ -29,14 +29,14 @@
 > - `[NEW]` **Three-state layout**: Chat+Canvas (default) / Canvas-only / Chat-only modes with panel collapse buttons on each header and restore buttons at the bottom. Fool-proof guard — both panels can never be collapsed simultaneously. Shortcuts: `Cmd+Shift+F/C/W`.
 > - `[NEW]` **InlineBIWidget chart type switching**: Chat-embedded charts in wide mode now have a Bar/Line/Area/Radar toolbar for switching chart types directly in the conversation (requires Agent to return chart data blocks; not visible in demo mode).
 > - `[NEW]` **Open in Canvas auto-expand**: Clicking "Open in Canvas" on a chat-embedded chart adds the Widget to Canvas and auto-expands the Canvas panel if collapsed.
-> - See `neobanker-frontend-MVP-V3/docs/developer-updates.en.md` 2026-04-26 v2 section.
+> - See `liulian-web/docs/developer-updates.en.md` 2026-04-26 v2 section.
 
 > **v10 · Delta cheat-sheet (2026-04-26, WF-B6 Report Builder full implementation)** — for client demos / pitches:
 > - `[NEW]` **Report Builder**: AI Assistant page (`/assistant`) now has professional report export. Canvas toolbar → "📄 Report" opens a two-panel builder: left panel with 8 toggleable/reorderable/annotatable sections (cover, executive summary, overview, financial analysis, product portfolio, peer comparison, leadership, ownership), right panel with iframe live preview. Supports HTML download + PDF print export.
 > - `[NEW]` **AI chat-driven report generation**: Say "Generate a report for [bank name]" in Chat → auto-switches bank context + opens report builder + pre-selects all sections. Follow-up commands like "Change the title to ..." / "Export as PDF" continue controlling the builder. This is the core landing of §4.4 Inline Chat Workflow Fusion.
 > - `[NEW]` **Professional report template**: Self-contained HTML with gradient cover banner + TOC, analytical narrative paragraphs, 8 metric cards, inline SVG bar chart (quarterly revenue) + line chart (ROE trend), retail/corporate product tables, 4-bank peer comparison table (color-coded ROE/NPL), leadership avatar cards, ownership percentage bars.
 > - **Mock note**: All report data currently from frontend mock (`data/mockBanks.ts`, 4 virtual banks). Once backend API is connected, reports will automatically use real data with no template changes needed.
-> - See `neobanker-frontend-MVP-V3/docs/developer-updates.md` 2026-04-26 v1 section.
+> - See `liulian-web/docs/developer-updates.md` 2026-04-26 v1 section.
 
 > **v9 · Delta cheat-sheet (2026-04-16, frontend chatbot modernization; this batch ships the full 33-task list. All changes are strictly scoped to the chatbot module — business UI untouched)** — for client demos / pitches:
 > - `[NEW]` **User-bubble left-side trio (Copy / Edit / Regenerate)**: hovering a user message now reveals copy / edit / regenerate buttons on the left. Edit opens a modal that explicitly states "will discard N downstream messages", ⌘/Ctrl+Enter to submit, Esc to cancel. Submitting does **not** physically delete old messages (`supersededAt` marker) — full audit / backend history preserved.
@@ -46,7 +46,7 @@
 > - `[NEW]` **Slash command system (17 commands)**: general — `/summary /rename /clear /pin /expand /collapse /copy /export`; banking — `/compare /find /attach /persona /region /tier /source /audit /explain /idp`. Typing `/` opens the autocomplete (full keyboard: ↑↓ Tab Enter Esc).
 > - `[NEW]` **Cmd+K / Ctrl+K command palette**: global shortcut, fuzzy match + grouped sections, ↑↓ Enter Esc; Cmd+/ toggles the slash menu when input is focused.
 > - `[NEW]` **Voice input (Web Speech API)**: 🎙️ appears in the input when the browser supports it; the button "breathes" while recording, interim transcripts stream into the input, final stops automatically; if unsupported, the button hides — no degraded-UI nag.
-> - `[NEW]` **Drag-drop card injection**: page 🤖 icons can now be dragged into the chat panel (`application/x-neobanker-context` custom MIME); the entire panel highlights as a drop zone during drag; the existing click-to-inject path still works.
+> - `[NEW]` **Drag-drop card injection**: page 🤖 icons can now be dragged into the chat panel (`application/x-liulian-context` custom MIME); the entire panel highlights as a drop zone during drag; the existing click-to-inject path still works.
 > - `[NEW]` **Empty-state launcher cards (EmptyStateGuides)**: new conversation now opens with 4 starter cards (Bank overview / Compare / Find a card / Explain a process); click sends as the first question.
 > - `[NEW]` **Long-message collapse**: assistant replies > 1400 chars collapse to half height with a "show more" toggle, preventing one long answer from dominating the mobile screen.
 > - `[NEW]` **"N new messages ↓" floating indicator**: when the user has scrolled up to read history, new streaming content arriving surfaces a clickable floating chip that snaps back to the bottom.
@@ -416,7 +416,7 @@ Agent: Based on your needs (entity=company / reg=JP / open=HK / needs=multi-curr
 
 | Phase | Scope | Est. | Pillar |
 |---|---|---|---|
-| **Phase C — Frontend design system + agent UI transparency** | Unified Neobanker design tokens; thinking-stream / plan-DAG / tool-chain visualization upgrade (DeepSeek-style) | 5–7 days | Publication |
+| **Phase C — Frontend design system + agent UI transparency** | Unified LIULIAN design tokens; thinking-stream / plan-DAG / tool-chain visualization upgrade (DeepSeek-style) | 5–7 days | Publication |
 | **Phase D — Commercial data ingress + finance skill catalog** | Structured file upload (PDF / Excel / image); finance skill set (inspired by BloombergGPT / Morgan Stanley AskResearchGPT); auto-extraction of financial-report fields into the data layer | 2–3 weeks | Retrieval + Publication |
 
 ### 4.3 This quarter to next (Phase E/F/G/H — 4–6 weeks each)
@@ -819,8 +819,8 @@ BD / compliance cadence is Creuset Studio's largest non-technical bottleneck and
 > This section translates every "we can do X" claim in the report above into **specific page-level, button-level, exact-prompt-to-type, exact-pixel-to-point-at** demo scripts. All paths are real frontend routes already wired up (demo-bank uses the `app/mock/demoBank.ts` fixture and does not require the backend). Coworkers should be able to run a client demo off this section alone.
 >
 > **Pre-flight (5 min before demo):**
-> 1. `cd repos/neobanker-frontend-MVP-V3 && npm run dev` — opens http://127.0.0.1:3000
-> 2. `cd repos/neobanker-agent && uv run uvicorn main:app --reload --port 8000` — opens the agent
+> 1. `cd repos/liulian-web && npm run dev` — opens http://127.0.0.1:3000
+> 2. `cd repos/liulian-agent && uv run uvicorn main:app --reload --port 8000` — opens the agent
 > 3. Browser to `http://127.0.0.1:3000/bank-info/demo-bank/overview`
 > 4. Expand the Chatbot at bottom-right (persistent `ChatPanel`)
 > 5. If the backend is unavailable, you can still demo the demo-bank route + context injection (InjectContextButton / ContextCard visible). Live Q&A requires the agent up.
@@ -941,7 +941,7 @@ BD / compliance cadence is Creuset Studio's largest non-technical bottleneck and
 
 - **Claim**: §1.2 HKMA Sandbox++; §9 Serving Layer 6 audit log
 - **Current**: backend already writes session logs keyed by `conversation_id`, covering input/output/trace/provider.
-- **How to demo**: after any Q&A, in a terminal run `tail -50 repos/neobanker-agent/logs/session.jsonl | jq` (or point at `docs/session-*.jsonl`) and show the full structured record of a single Q&A.
+- **How to demo**: after any Q&A, in a terminal run `tail -50 repos/liulian-agent/logs/session.jsonl | jq` (or point at `docs/session-*.jsonl`) and show the full structured record of a single Q&A.
 - **Point at**: each entry has `user_input`, `intent`, `tools_called`, `citations`, `final_answer`, `provider`, `region` — this is exactly the "auditable" field coverage HKMA Sandbox++ requires.
 - **Talking point**: "Compile this jsonl into a weekly PDF for compliance — that's the HKMA disclosure template v0. One-click export ships in H2 (Q4 2026)."
 

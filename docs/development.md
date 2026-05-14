@@ -5,8 +5,8 @@
 ## 初始化
 
 ```bash
-git clone git@github.com:neo-banker/neobanker-agent.git
-cd neobanker-agent
+git clone git@github.com:liulian-ai/liulian-agent.git
+cd liulian-agent
 uv sync --all-extras
 ```
 

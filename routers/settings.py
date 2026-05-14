@@ -22,11 +22,11 @@ def _is_truthy(value: str | None) -> bool:
 
 def _settings_payload(registry: ProviderRegistry) -> dict:
     active_provider = registry.get_active_name()
-    demo_mode_enabled = _is_truthy(os.getenv("NEOBANKER_DEMO_MODE"))
+    demo_mode_enabled = _is_truthy(os.getenv("LIULIAN_DEMO_MODE"))
     demo_mode_hint = (
-        "Demo mode is currently enabled via NEOBANKER_DEMO_MODE."
+        "Demo mode is currently enabled via LIULIAN_DEMO_MODE."
         if demo_mode_enabled
-        else "Set X-Demo-Mode: 1 or NEOBANKER_DEMO_MODE=1 to use scripted demo mode."
+        else "Set X-Demo-Mode: 1 or LIULIAN_DEMO_MODE=1 to use scripted demo mode."
     )
     return {
         "provider": active_provider,

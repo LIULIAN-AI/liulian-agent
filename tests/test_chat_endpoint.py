@@ -122,7 +122,7 @@ async def test_chat_endpoint_demo_mode_via_env_var():
     matcher = DemoScenarioMatcher.from_file(FIXTURES)
     with (
         patch("main._demo_matcher", matcher),
-        patch.dict(os.environ, {"NEOBANKER_DEMO_MODE": "1"}),
+        patch.dict(os.environ, {"LIULIAN_DEMO_MODE": "1"}),
         patch(
             "routers.chat.run_agent",
             side_effect=AssertionError("run_agent should not run in demo mode"),
@@ -406,7 +406,7 @@ async def test_chat_endpoint_blocked_region_hk_disables_gemini_fallback():
             timeout_seconds=60,
         ),
         spring_boot=SpringBootConfig(base_url="http://localhost:8080", internal_api_key="test-key"),
-        presentation=PresentationConfig(passkey_env="NEOBANKER_PRESENTATION_KEY"),
+        presentation=PresentationConfig(passkey_env="LIULIAN_PRESENTATION_KEY"),
     )
     registry = build_provider_registry(config)
 
@@ -432,7 +432,7 @@ async def test_chat_endpoint_blocked_region_hk_disables_gemini_fallback():
             {
                 "AGENT_DEPLOYMENT_REGION": "HK",
                 "AGENT_GEMINI_BLOCKED_REGIONS": "CN,HK",
-                "NEOBANKER_DEMO_MODE": "0",
+                "LIULIAN_DEMO_MODE": "0",
             },
         ),
         patch("main.get_provider_registry", return_value=registry),
