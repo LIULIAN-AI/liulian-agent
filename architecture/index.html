@@ -1,0 +1,2585 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AI-powered banking assistant agent documentation">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../environment-setup/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>系统架构 - LIULIAN Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#agent" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="LIULIAN Agent" class="md-header__button md-logo" aria-label="LIULIAN Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LIULIAN Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              系统架构
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/liulian-ai/liulian-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liulian-ai/liulian-agent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  系统架构
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../environment-setup/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  环境配置
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  配置参考
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API 参考
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../llm-strategy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  LLM 策略
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  部署指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../demo-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  演示指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  开发指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../index.en/" class="md-tabs__link">
+          
+  
+  
+  English Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="LIULIAN Agent" class="md-nav__button md-logo" aria-label="LIULIAN Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LIULIAN Agent
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/liulian-ai/liulian-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liulian-ai/liulian-agent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统架构
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统架构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总体结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        请求流水线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="请求流水线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSE 事件类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        模块详解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="模块详解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        入口 main.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentlooppy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/loop.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentintentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/intent.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentplannerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/planner.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentstatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/state.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentprovider_registrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/provider_registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentprovider_policypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/provider_policy.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentconversation_cachepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/conversation_cache.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentcatalog_cachepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/catalog_cache.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentcontext_memorypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/context_memory.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentdemo_scenariospy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/demo_scenarios.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentreliabilitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/reliability.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentsuggestionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/suggestions.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentintent_shortcutspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/intent_shortcuts.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agenterror_logpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/error_log.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM 层
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LLM 层">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llmconfigpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/config.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmharnesspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/harness.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmgatewaypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/gateway.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmproviders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/providers/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具系统
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工具系统">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolsregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tools/registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内建工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据层
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据层">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datasourceclientpy-datasourcecsv_storepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datasource/client.py + datasource/csv_store.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt 系统
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遥测与日志
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="遥测与日志">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#telemetrysession_loggerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        telemetry/session_logger.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agenterror_logpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/error_log.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设计模式总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        详细参考
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配置参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM 策略
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演示指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English Docs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    English Docs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment-setup.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Setup (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-strategy.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Strategy (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-guide.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo Guide (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总体结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        请求流水线
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="请求流水线">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSE 事件类型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        模块详解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="模块详解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mainpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        入口 main.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentlooppy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/loop.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentintentpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/intent.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentplannerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/planner.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentstatepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/state.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentprovider_registrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/provider_registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentprovider_policypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/provider_policy.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentconversation_cachepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/conversation_cache.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentcatalog_cachepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/catalog_cache.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentcontext_memorypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/context_memory.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentdemo_scenariospy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/demo_scenarios.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentreliabilitypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/reliability.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentsuggestionspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/suggestions.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agentintent_shortcutspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/intent_shortcuts.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agenterror_logpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/error_log.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LLM 层
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="LLM 层">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#llmconfigpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/config.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmharnesspy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/harness.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmgatewaypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/gateway.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llmproviders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llm/providers/
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具系统
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工具系统">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#toolsregistrypy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tools/registry.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        内建工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据层
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据层">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datasourceclientpy-datasourcecsv_storepy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        datasource/client.py + datasource/csv_store.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prompt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prompt 系统
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        遥测与日志
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="遥测与日志">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#telemetrysession_loggerpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        telemetry/session_logger.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agenterror_logpy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        agent/error_log.py
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        设计模式总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        详细参考
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="agent">Agent 系统架构</h1>
+<blockquote>
+<p><strong>英文版</strong>: <a href="../architecture.en/"><code>architecture.en.md</code></a></p>
+</blockquote>
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#总体结构">总体结构</a> — 三层服务拓扑</li>
+<li><a href="#请求流水线">请求流水线</a> — HTTP → 意图 → 规划 → 工具 → 响应 → SSE</li>
+<li><a href="#模块详解">模块详解</a> — 每个 Python 模块的职责与实现</li>
+<li><a href="#入口-mainpy">入口 main.py</a> — FastAPI 启动、路由注册、生命周期</li>
+<li><a href="#agentlooppy">agent/loop.py</a> — 核心执行循环</li>
+<li><a href="#agentintentpy">agent/intent.py</a> — 意图分类器</li>
+<li><a href="#agentplannerpy">agent/planner.py</a> — 工具编排决策</li>
+<li><a href="#agentstatepy">agent/state.py</a> — 会话状态管理</li>
+<li><a href="#agentprovider_registrypy">agent/provider_registry.py</a> — 线程安全的 Provider 注册</li>
+<li><a href="#agentprovider_policypy">agent/provider_policy.py</a> — 地域路由策略</li>
+<li><a href="#agentconversation_cachepy">agent/conversation_cache.py</a> — 跨轮缓存与实体记忆</li>
+<li><a href="#agentcatalog_cachepy">agent/catalog_cache.py</a> — 启动时数据目录预加载</li>
+<li><a href="#agentcontext_memorypy">agent/context_memory.py</a> — 前端上下文注入</li>
+<li><a href="#agentdemo_scenariospy">agent/demo_scenarios.py</a> — 演示模式</li>
+<li><a href="#agentreliabilitypy">agent/reliability.py</a> — 5 级来源可信度</li>
+<li><a href="#agentsuggestionsspy">agent/suggestions.py</a> — 推荐问题生成</li>
+<li><a href="#agentintent_shortcutspy">agent/intent_shortcuts.py</a> — 轻量意图快捷回复</li>
+<li><a href="#agenterror_logpy">agent/error_log.py</a> — 结构化错误日志</li>
+<li><a href="#llm-层">LLM 层</a> — 多 Provider 抽象与网关</li>
+<li><a href="#llmconfigpy">llm/config.py</a> — 配置加载与 dotenv 解析</li>
+<li><a href="#llmharnesspy">llm/harness.py</a> — LLM 调用封装</li>
+<li><a href="#llmgatewaypy">llm/gateway.py</a> — 多区域 Provider 链网关</li>
+<li><a href="#llmproviders">llm/providers/</a> — Gemini / GLM / Claude / Ollama / Mock</li>
+<li><a href="#工具系统">工具系统</a> — 注册式工具执行</li>
+<li><a href="#数据层">数据层</a> — CSV / Backend / Auto 三模式</li>
+<li><a href="#prompt-系统">Prompt 系统</a> — 意图、规划、摘要、建议</li>
+<li><a href="#遥测与日志">遥测与日志</a> — 会话审计 + 错误追踪</li>
+<li><a href="#设计模式总结">设计模式总结</a> — 关键架构决策</li>
+</ul>
+<hr />
+<h2 id="_2">总体结构</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>graph LR
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    subgraph &quot;开发/应用服务器&quot;
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        FE[&quot;Frontend&lt;br/&gt;Next.js :3000&quot;]
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        BE[&quot;Backend&lt;br/&gt;Spring Boot :8080&quot;]
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        AG[&quot;Agent&lt;br/&gt;FastAPI :8000&quot;]
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    end
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    FE --&gt;|SSE /agent/chat| AG
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    FE --&gt;|API| BE
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    AG --&gt;|HTTPS| LLM[&quot;LLM Providers&lt;br/&gt;Gemini / GLM / Claude&quot;]
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    AG --&gt;|读取| DS[&quot;数据层&lt;br/&gt;CSV / Backend API&quot;]
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    AG --&gt;|写入| LOG[&quot;审计日志&lt;br/&gt;JSONL&quot;]
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>技术栈</th>
+<th>端口</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frontend</strong></td>
+<td>Next.js 14 (TypeScript)</td>
+<td>3000</td>
+<td>用户界面、AI 助手、Canvas、卡片注入</td>
+</tr>
+<tr>
+<td><strong>Backend</strong></td>
+<td>Spring Boot 3.1 (Java 17)</td>
+<td>8080</td>
+<td>银行数据 CRUD、MySQL、Elasticsearch</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>FastAPI (Python 3.11+)</td>
+<td>8000</td>
+<td>AI 对话、意图识别、工具调用、LLM 路由</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">请求流水线</h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>graph TD
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    REQ[&quot;POST /agent/chat&lt;br/&gt;SSE 流式响应&quot;] --&gt; SC[&quot;快捷路径检测&lt;br/&gt;问候 / 上下文缓存 / 无 Key 降级&quot;]
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    SC --&gt;|命中| RESP
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    SC --&gt;|未命中| INT[&quot;🎯 意图分类&lt;br/&gt;LLM Call #1&quot;]
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    INT --&gt;|conversation| SUM[&quot;📝 会话摘要&lt;br/&gt;直接 LLM 回答&quot;]
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    INT --&gt;|data_lookup / comparison / ...| LOOP[&quot;🔄 工具循环&quot;]
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    LOOP --&gt; PLAN[&quot;规划器决策&lt;br/&gt;LLM Call #N&quot;]
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    PLAN --&gt;|call_tool| EXEC[&quot;工具执行&lt;br/&gt;db_reader / calculator / web_search / bank_matcher&quot;]
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    EXEC --&gt; CACHE[&quot;缓存结果&lt;br/&gt;本轮 + 跨轮 + Catalog&quot;]
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    CACHE --&gt; LOOP
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    PLAN --&gt;|respond| RESP[&quot;📊 响应组装&quot;]
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    SUM --&gt; RESP
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    RESP --&gt; REL[&quot;可信度评估&lt;br/&gt;5 级来源标注&quot;]
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    REL --&gt; SUG[&quot;推荐问题&lt;br/&gt;3 条下一步建议&quot;]
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    SUG --&gt; SSE[&quot;SSE 事件流&lt;br/&gt;thinking → trace → intent → tool_call → response → done&quot;]
+</code></pre></div>
+<h3 id="sse">SSE 事件类型</h3>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>数据</th>
+<th>阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thinking</code></td>
+<td><code>{"message": "..."}</code></td>
+<td>处理开始</td>
+</tr>
+<tr>
+<td><code>trace</code></td>
+<td><code>{"step": "intent\|planner\|tool", "detail": "..."}</code></td>
+<td>调试跟踪</td>
+</tr>
+<tr>
+<td><code>intent</code></td>
+<td><code>{"intent": "data_lookup", "entities": [...], ...}</code></td>
+<td>意图结果</td>
+</tr>
+<tr>
+<td><code>tool_call</code></td>
+<td><code>{"tool": "db_reader", "input": {...}}</code></td>
+<td>工具调用</td>
+</tr>
+<tr>
+<td><code>tool_result</code></td>
+<td><code>{"tool": "db_reader", "output": {...}}</code></td>
+<td>工具返回</td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td><code>{"text": "...", "references": [...], "reliability": {...}}</code></td>
+<td>最终回答</td>
+</tr>
+<tr>
+<td><code>suggestions</code></td>
+<td><code>["建议1", "建议2", "建议3"]</code></td>
+<td>推荐问题</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td><code>null</code></td>
+<td>流结束</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">模块详解</h2>
+<h3 id="mainpy">入口 main.py</h3>
+<p>FastAPI 应用入口，负责：</p>
+<ul>
+<li><strong>生命周期管理</strong>（<code>lifespan()</code>）：加载配置 → 初始化 Provider Registry → 创建 DataSourceClient → 初始化 ConversationMemory → 预加载 CatalogCache → 配置 CORS</li>
+<li><strong>路由注册</strong>：<code>/health</code>、<code>/agent/chat</code>（SSE）、<code>/agent/settings/*</code></li>
+<li><strong>模块级访问器</strong>：<code>get_provider()</code>、<code>get_ds_client()</code>、<code>get_provider_registry()</code> 等全局单例访问</li>
+</ul>
+<h3 id="agentlooppy">agent/loop.py</h3>
+<p>核心执行循环，串联整个请求处理：</p>
+<ol>
+<li><strong>快捷路径</strong>：问候检测 → 上下文快捷回答 → 无 API Key 降级</li>
+<li><strong>意图分类</strong>：调用 <code>classify_intent()</code> 获取 intent + entities + metrics</li>
+<li><strong>工具循环</strong>：反复调用 planner → 执行工具 → 缓存结果，直到 planner 返回 <code>respond</code></li>
+<li><strong>安全边界</strong>：<code>max_tool_calls</code>（默认 10）防止死循环</li>
+<li><strong>缓存层叠</strong>：每次工具调用前检查 本轮缓存 → ConversationMemory → CatalogCache</li>
+</ol>
+<h3 id="agentintentpy">agent/intent.py</h3>
+<p>意图分类器，第一次 LLM 调用：</p>
+<ul>
+<li><strong>输入</strong>：用户消息 + 前端注入上下文</li>
+<li><strong>输出</strong>：结构化 JSON
+  <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>intent: data_lookup | comparison | calculation | analysis | conversation | account_opening
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>entities: [&quot;ZA Bank&quot;, ...]
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>metrics: [&quot;revenue&quot;, &quot;CEO&quot;, ...]
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>customer_segment: retail | corporate | null
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>account_opening: {entity_type, registration_region, target_open_region, special_needs} | null
+</code></pre></div></li>
+<li><strong>容错</strong>：JSON 解析失败 → 降级为 <code>conversation</code> 意图</li>
+</ul>
+<h3 id="agentplannerpy">agent/planner.py</h3>
+<p>工具编排决策，循环内每轮调用：</p>
+<ul>
+<li><strong>输入</strong>：用户查询 + 意图 + 已有工具结果 + 可用工具列表 + Catalog 摘要 + 历史对话</li>
+<li><strong>输出</strong>：<code>{action: "call_tool"|"respond"|"error", tool: "...", input: {...}, response: "..."}</code></li>
+<li><strong>策略</strong>：DB 优先 → 零行重试（eq→contains）→ web_search 兜底 → 实体过滤 → 客户分群过滤</li>
+</ul>
+<h3 id="agentstatepy">agent/state.py</h3>
+<p>会话状态数据类：</p>
+<ul>
+<li><code>AgentState</code>：conversation_id、messages、tool_calls、token_usage、context、result</li>
+<li><code>TokenUsage</code>：prompt_tokens + completion_tokens，跨 LLM 调用累加</li>
+<li><code>ToolCallRecord</code>：工具名、输入、输出、耗时、缓存命中标记</li>
+</ul>
+<h3 id="agentprovider_registrypy">agent/provider_registry.py</h3>
+<p>线程安全（RLock）的 Provider 注册表：</p>
+<ul>
+<li><code>register(name, provider)</code> — 注册 Provider 实例</li>
+<li><code>set_active(name)</code> — 切换活跃 Provider</li>
+<li><code>get_active_provider()</code> — 获取当前活跃实例</li>
+<li>支持运行时通过 settings API 切换</li>
+</ul>
+<h3 id="agentprovider_policypy">agent/provider_policy.py</h3>
+<p>地域路由策略：</p>
+<ul>
+<li>请求头 <code>X-User-Region</code> 优先于环境变量 <code>AGENT_DEPLOYMENT_REGION</code></li>
+<li>命中 <code>AGENT_GEMINI_BLOCKED_REGIONS</code>（默认 CN,HK）时：</li>
+<li>禁用 GLM→Gemini 回退</li>
+<li>活跃 <code>gemini</code> 自动切回 <code>glm</code></li>
+</ul>
+<h3 id="agentconversation_cachepy">agent/conversation_cache.py</h3>
+<p>跨轮会话缓存（TTL + LRU）：</p>
+<ul>
+<li><strong>工具输出缓存</strong>：按 <code>(tool_name, serialized_input)</code> 键存储</li>
+<li><strong>活跃实体快照</strong>：单行查询结果存为 EntitySnapshot，支持后续追问快捷回答</li>
+<li>默认 TTL 600 秒，线程安全</li>
+</ul>
+<h3 id="agentcatalog_cachepy">agent/catalog_cache.py</h3>
+<p>启动时数据目录预加载：</p>
+<ul>
+<li>启动时调用 <code>list_tables()</code> + 逐表 <code>get_schema()</code></li>
+<li>存入内存，请求时注入工具缓存（避免重复 list_tables）</li>
+<li>生成 Compact Summary 供 planner 参考表结构</li>
+<li>失败时静默降级，不阻塞启动</li>
+</ul>
+<h3 id="agentcontext_memorypy">agent/context_memory.py</h3>
+<p>前端上下文注入处理：</p>
+<ul>
+<li>前端通过 POST body 的 <code>context</code> 字段传入卡片数据</li>
+<li>提取 <code>component</code>（卡片类型）+ <code>data</code>（字段值）</li>
+<li>支持浅层快捷回答（如 "CEO 是谁？" → 直接从 context.data 回答）</li>
+<li>深层问题（如 "CEO 的背景"）检测到 deepener 关键词后交给 planner</li>
+</ul>
+<h3 id="agentdemo_scenariospy">agent/demo_scenarios.py</h3>
+<p>演示模式脚本引擎：</p>
+<ul>
+<li>通过 <code>X-Demo-Mode: 1</code> 请求头或 <code>LIULIAN_DEMO_MODE=1</code> 环境变量激活</li>
+<li>读取 <code>fixtures/demo_scenarios.json</code> 中的预编排场景</li>
+<li><code>DemoScenarioMatcher</code> 按上下文 + 关键词匹配场景</li>
+<li>匹配后按 pipeline 顺序发射 SSE 事件，不走真实 LLM</li>
+</ul>
+<h3 id="agentreliabilitypy">agent/reliability.py</h3>
+<p>5 级来源可信度评估：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>含义</th>
+<th>来源举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verified</code></td>
+<td>人工核验</td>
+<td>HKMA 牌照数据、SEC 文件</td>
+</tr>
+<tr>
+<td><code>official</code></td>
+<td>官方披露</td>
+<td>银行年报、新闻稿</td>
+</tr>
+<tr>
+<td><code>reference</code></td>
+<td>权威参考</td>
+<td>Wikipedia、Reuters、Bloomberg</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td>一般网络</td>
+<td>通用搜索结果</td>
+</tr>
+<tr>
+<td><code>ai_generated</code></td>
+<td>AI 生成</td>
+<td>LLM 推理、合成数据</td>
+</tr>
+</tbody>
+</table>
+<p><code>synthesize_reliability()</code> 从工具调用历史推导整体可信度 → 前端渲染徽章。</p>
+<h3 id="agentsuggestionspy">agent/suggestions.py</h3>
+<p>推荐问题生成：</p>
+<ul>
+<li>根据用户意图 + 实体 + user_tier + locale 调用 LLM 生成 3 条建议</li>
+<li>无 LLM 时降级到规则引擎（基于实体的预设模板）</li>
+</ul>
+<h3 id="agentintent_shortcutspy">agent/intent_shortcuts.py</h3>
+<p>轻量意图快捷回复：</p>
+<ul>
+<li>问候语（"你好"/"hi"/"hey"）→ 固定回复，不走 LLM</li>
+<li>致谢（"谢谢"/"thanks"）→ 固定回复</li>
+<li>能力问询（"你能做什么"/"help"）→ 固定回复</li>
+</ul>
+<h3 id="agenterror_logpy">agent/error_log.py</h3>
+<p>结构化错误记录：</p>
+<ul>
+<li><code>record_recoverable_error()</code> — 追加 JSONL 到 <code>logs/runtime/agent-errors.jsonl</code></li>
+<li>记录：timestamp、error_class、provider、model、payload_preview、stack_excerpt</li>
+<li>线程锁保护，payload 截断到 1000 字符</li>
+</ul>
+<hr />
+<h2 id="llm">LLM 层</h2>
+<h3 id="llmconfigpy">llm/config.py</h3>
+<p>配置加载与 dotenv 解析：</p>
+<ul>
+<li>从 <code>config.yaml</code> + <code>.env</code> + 环境变量加载</li>
+<li>支持 <code>${ENV_VAR}</code> 插值</li>
+<li>Key 别名：<code>GOOGLE_API_KEY</code> → <code>GEMINI_API_KEY</code>，<code>GLM_API_KEY</code> → <code>ZHIPUAI_API_KEY</code></li>
+<li>输出 <code>AppConfig</code> 数据类（含 LLMConfig / AgentConfig / SpringBootConfig / PresentationConfig）</li>
+</ul>
+<h3 id="llmharnesspy">llm/harness.py</h3>
+<p>LLM 调用封装层：</p>
+<ul>
+<li><code>call_llm(provider, messages, json_mode, ...)</code> → <code>LLMResponse</code></li>
+<li>Unicode 代理字符清洗（防止 UTF-8 编码错误）</li>
+<li>统一错误处理 + token_usage 累加</li>
+<li><code>LLMResponse</code> = content + model + usage + latency_ms</li>
+</ul>
+<h3 id="llmgatewaypy">llm/gateway.py</h3>
+<p>多区域 Provider 链网关（LLMGateway）：</p>
+<ul>
+<li>按 <code>config.yaml</code> 中 <code>llm.chains</code> 配置区域链：</li>
+<li>CH: Gemini → Claude → GLM</li>
+<li>CN: GLM → Claude</li>
+<li>HK: GLM → Claude</li>
+<li>瞬态故障检测 + 60 秒冷却期</li>
+<li>Gemini 在受限区域自动跳过</li>
+<li>全链失败时抛 <code>LLMGatewayError</code></li>
+</ul>
+<h3 id="llmproviders">llm/providers/</h3>
+<p>统一接口 <code>async complete(messages, json_mode, temperature, max_tokens) → dict</code>：</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>文件</th>
+<th>主模型</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gemini</strong></td>
+<td><code>gemini.py</code></td>
+<td><code>gemini-2.5-flash</code></td>
+<td>同 provider 内 fallback（flash → flash-lite → pro）</td>
+</tr>
+<tr>
+<td><strong>GLM</strong></td>
+<td><code>glm.py</code></td>
+<td><code>glm-4-flash</code></td>
+<td>可配置 Gemini 回退</td>
+</tr>
+<tr>
+<td><strong>Claude</strong></td>
+<td><code>claude.py</code></td>
+<td><code>claude-3.5-sonnet</code></td>
+<td>Anthropic SDK</td>
+</tr>
+<tr>
+<td><strong>Ollama</strong></td>
+<td><code>ollama.py</code></td>
+<td><code>qwen3.5:7b</code></td>
+<td>本地推理</td>
+</tr>
+<tr>
+<td><strong>Mock</strong></td>
+<td><code>mock.py</code></td>
+<td>—</td>
+<td>测试用</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">工具系统</h2>
+<h3 id="toolsregistrypy">tools/registry.py</h3>
+<p>注册式工具管理：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ToolDef</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="p">,</span> <span class="n">input_schema</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">ToolRegistry</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="p">,</span> <span class="n">input_schema</span><span class="p">,</span> <span class="n">fn</span><span class="p">)</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">ToolRegistry</span><span class="o">.</span><span class="n">list_tools</span><span class="p">()</span> <span class="err">→</span> <span class="p">[{</span><span class="n">name</span><span class="p">,</span> <span class="n">description</span><span class="p">,</span> <span class="n">parameters</span><span class="p">},</span> <span class="o">...</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="_6">内建工具</h3>
+<table>
+<thead>
+<tr>
+<th>工具</th>
+<th>文件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db_reader</code></td>
+<td><code>tools/db_reader.py</code></td>
+<td>列表查询（list_tables / get_schema / query）</td>
+</tr>
+<tr>
+<td><code>calculator</code></td>
+<td><code>tools/calculator.py</code></td>
+<td>算术 / 统计 / 对比（arithmetic / statistics / comparison）</td>
+</tr>
+<tr>
+<td><code>web_search</code></td>
+<td><code>tools/web_search.py</code></td>
+<td>公网搜索（Wikipedia → DuckDuckGo → Playwright）</td>
+</tr>
+<tr>
+<td><code>bank_matcher</code></td>
+<td><code>tools/bank_matcher.py</code></td>
+<td>跨境开户推荐（实体类型 + 区域 + 特殊需求 → 排名）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_7">数据层</h2>
+<h3 id="datasourceclientpy-datasourcecsv_storepy">datasource/client.py + datasource/csv_store.py</h3>
+<p>三种数据源模式：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>含义</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>csv</code></td>
+<td>纯本地 CSV 读取</td>
+<td>开发 / 无后端阶段</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>HTTP 调用 Spring Boot <code>/internal/agent/*</code></td>
+<td>生产（后端就绪）</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td>先尝试 backend，失败回退 CSV</td>
+<td>过渡期</td>
+</tr>
+</tbody>
+</table>
+<p>CSV Store 特性：自动发现 <code>.csv</code> 文件、按需解析、支持 eq / contains / gt / lt 过滤。</p>
+<hr />
+<h2 id="prompt">Prompt 系统</h2>
+<table>
+<thead>
+<tr>
+<th>Prompt</th>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INTENT_SYSTEM</strong></td>
+<td><code>prompts/intent.py</code></td>
+<td>意图分类 + 实体抽取 + 分群检测</td>
+</tr>
+<tr>
+<td><strong>NEXT_STEP_SYSTEM</strong></td>
+<td><code>prompts/planner.py</code></td>
+<td>工具编排决策 + 搜索策略 + 实体过滤规则</td>
+</tr>
+<tr>
+<td><strong>Summarizer</strong></td>
+<td><code>prompts/summarizer.py</code></td>
+<td>会话意图的自然语言摘要（按 user_tier 调整风格）</td>
+</tr>
+<tr>
+<td><strong>Suggestions</strong></td>
+<td><code>prompts/suggestions.py</code></td>
+<td>推荐问题生成（按 locale 适配）</td>
+</tr>
+</tbody>
+</table>
+<p>Prompt 特性：</p>
+<ul>
+<li><strong>用户层级适配</strong>：retail = 简洁友好；enterprise = 详尽分析</li>
+<li><strong>来源标注</strong>：planner 在混合来源回答中插入 <code>〔来源:DB〕</code> / <code>〔来源:Web · Provider〕</code></li>
+<li><strong>历史注入</strong>：截取最近 20 轮对话，过滤无效角色，截断过长内容</li>
+</ul>
+<hr />
+<h2 id="_8">遥测与日志</h2>
+<h3 id="telemetrysession_loggerpy">telemetry/session_logger.py</h3>
+<p>每次请求的结构化审计日志：</p>
+<ul>
+<li>写入 <code>logs/sessions/&lt;conversation_id&gt;.jsonl</code></li>
+<li>记录：请求元信息、IP、user_agent、区域、层级、provider 决策、所有 SSE 事件、耗时、token 使用量</li>
+</ul>
+<h3 id="agenterror_logpy_1">agent/error_log.py</h3>
+<p>可恢复错误日志：</p>
+<ul>
+<li>写入 <code>logs/runtime/agent-errors.jsonl</code></li>
+<li>捕获：JSON 解码失败、非 dict 响应、provider 错误</li>
+<li>用途：监控 LLM 输出漂移、接入日志收集器告警</li>
+</ul>
+<hr />
+<h2 id="_9">设计模式总结</h2>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>实现</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Provider Registry</strong></td>
+<td><code>provider_registry.py</code> — RLock + dict</td>
+<td>线程安全多 Provider 管理 + 运行时切换</td>
+</tr>
+<tr>
+<td><strong>地域路由</strong></td>
+<td><code>provider_policy.py</code> + <code>gateway.py</code></td>
+<td>按区域选择 Provider 链，合规屏蔽 Gemini</td>
+</tr>
+<tr>
+<td><strong>三级缓存</strong></td>
+<td>本轮 dict → ConversationMemory → CatalogCache</td>
+<td>减少重复工具调用和 LLM 请求</td>
+</tr>
+<tr>
+<td><strong>上下文快捷路径</strong></td>
+<td><code>context_memory.py</code> + <code>intent_shortcuts.py</code></td>
+<td>简单问题零 LLM 调用直接回答</td>
+</tr>
+<tr>
+<td><strong>5 级可信度</strong></td>
+<td><code>reliability.py</code></td>
+<td>每条回答标注数据来源可信程度</td>
+</tr>
+<tr>
+<td><strong>优雅降级</strong></td>
+<td>CatalogCache 失败静默 / 无 API Key 本地查询 / 工具失败记录</td>
+<td>不因单点故障阻塞整体服务</td>
+</tr>
+<tr>
+<td><strong>注册式工具</strong></td>
+<td><code>tools/registry.py</code></td>
+<td>新工具只需实现函数 + 注册，自动进入 planner 可用列表</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_10">详细参考</h2>
+<ul>
+<li><a href="../environment-setup/">环境配置</a> — 完整本地/服务器配置</li>
+<li><a href="../llm-strategy/">LLM 策略</a> — 多模型路由详情</li>
+<li><a href="../deployment/">部署</a> — 服务器部署步骤</li>
+<li><a href="../client-demo-guide/">客户演示指南</a> — 面向投资人/客户的功能演示</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "navigation.top"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

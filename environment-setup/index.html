@@ -1,0 +1,2408 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AI-powered banking assistant agent documentation">
+      
+      
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>环境配置 - LIULIAN Agent</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#agent" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="LIULIAN Agent" class="md-header__button md-logo" aria-label="LIULIAN Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            LIULIAN Agent
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              环境配置
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/liulian-ai/liulian-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liulian-ai/liulian-agent
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  系统架构
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  环境配置
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  配置参考
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../api-reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API 参考
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../llm-strategy/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  LLM 策略
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../deployment/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  部署指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../demo-guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  演示指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../development/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  开发指南
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../index.en/" class="md-tabs__link">
+          
+  
+  
+  English Docs
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="LIULIAN Agent" class="md-nav__button md-logo" aria-label="LIULIAN Agent" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    LIULIAN Agent
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/liulian-ai/liulian-agent" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    liulian-ai/liulian-agent
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统架构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    环境配置
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) 先看配置放在哪里（非常重要）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) 本地开发：逐步配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) 本地开发：逐步配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 1：安装基础工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 2：克隆并初始化项目
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 3：设置本地环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 4：启动 Agent（开发模式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 5：验证服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1) 旧日志迁移到 Agent 仓库目录（开发环境）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) 服务器部署：逐步配置（systemd 托管）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3) 服务器部署：逐步配置（systemd 托管）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-github-actions-cd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 1：配置 GitHub Actions 密钥（用于 CD）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-etcliulian-agentenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 2：在服务器写 /etc/liulian-agent.env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 3：确保服务器上的 uv 可用（官方安装器）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 4：安装/启用 systemd 服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 5：健康检查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-systemctl-uv-run-uvicorn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) 为什么部署用 systemctl，不直接 uv run uvicorn ... &amp;？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) 演示模式配置（0/1 与覆盖规则）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5) 演示模式配置（0/1 与覆盖规则）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全局开关（环境变量）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单次请求开关（请求头）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优先级说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) 数据源模式配置（必须理解）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7) LLM 与鉴权配置（逐项说明）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7) LLM 与鉴权配置（逐项说明）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        config.yaml 中关键字段
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        环境变量中的 Key 关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gemini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        区域策略说明（Gemini 地域受限场景）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8) 日志与可观测性配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8) 日志与可观测性配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-agent-errorsjsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 运行错误结构化日志（agent-errors.jsonl）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5) Agent 缓存与会话记忆配置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9) 前后端联调时的”对齐项”（避免踩坑）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9) 前后端联调时的”对齐项”（避免踩坑）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1) Docker 容器开发环境端口映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10) 一次性检查清单（上线前务必逐项确认）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配置参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API 参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM 策略
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部署指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    演示指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发指南
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English Docs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    English Docs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment-setup.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment Setup (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-reference.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-strategy.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Strategy (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../demo-guide.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo Guide (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development.en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development (EN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1) 先看配置放在哪里（非常重要）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2) 本地开发：逐步配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2) 本地开发：逐步配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 1：安装基础工具
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 2：克隆并初始化项目
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 3：设置本地环境变量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 4：启动 Agent（开发模式）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 5：验证服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1) 旧日志迁移到 Agent 仓库目录（开发环境）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3) 服务器部署：逐步配置（systemd 托管）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3) 服务器部署：逐步配置（systemd 托管）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-github-actions-cd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 1：配置 GitHub Actions 密钥（用于 CD）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-etcliulian-agentenv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 2：在服务器写 /etc/liulian-agent.env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 3：确保服务器上的 uv 可用（官方安装器）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-systemd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 4：安装/启用 systemd 服务
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        步骤 5：健康检查
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-systemctl-uv-run-uvicorn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4) 为什么部署用 systemctl，不直接 uv run uvicorn ... &amp;？
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5) 演示模式配置（0/1 与覆盖规则）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5) 演示模式配置（0/1 与覆盖规则）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全局开关（环境变量）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单次请求开关（请求头）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        优先级说明
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6) 数据源模式配置（必须理解）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7) LLM 与鉴权配置（逐项说明）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7) LLM 与鉴权配置（逐项说明）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#configyaml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        config.yaml 中关键字段
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        环境变量中的 Key 关系
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gemini" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        区域策略说明（Gemini 地域受限场景）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8) 日志与可观测性配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8) 日志与可观测性配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-agent-errorsjsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 运行错误结构化日志（agent-errors.jsonl）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5) Agent 缓存与会话记忆配置
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9) 前后端联调时的”对齐项”（避免踩坑）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9) 前后端联调时的”对齐项”（避免踩坑）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1) Docker 容器开发环境端口映射
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10) 一次性检查清单（上线前务必逐项确认）
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="agent">Agent 环境配置指南（详细版）</h1>
+<p>本页按前端环境配置文档风格整理，覆盖 Agent 运行所需的<strong>全部手动配置</strong>：<br />
+包括本地开发、服务器部署、CI/CD 密钥、演示开关（0/1）、数据源模式、日志，以及每个配置项”在哪里配、是什么意思、什么时候必须配”。</p>
+<h2 id="_1">目录</h2>
+<ul>
+<li><a href="#1-先看配置放在哪里非常重要">§1 配置放在哪里</a> — 5 个配置位置的用途与必要性</li>
+<li><a href="#2-本地开发逐步配置">§2 本地开发配置</a> — 步骤 1-5 完整本地搭建流程</li>
+<li><a href="#步骤-1安装基础工具">步骤 1 安装基础工具</a> — uv / jq / net-tools</li>
+<li><a href="#步骤-2克隆并初始化项目">步骤 2 克隆并初始化</a> — git clone + uv sync</li>
+<li><a href="#步骤-3设置本地环境变量">步骤 3 本地环境变量</a> — .env 逐项说明</li>
+<li><a href="#步骤-4启动-agent开发模式">步骤 4 启动 Agent</a> — uvicorn --reload</li>
+<li><a href="#步骤-5验证服务">步骤 5 验证服务</a> — health check + Swagger UI</li>
+<li><a href="#21-旧日志迁移到-agent-仓库目录开发环境">§2.1 旧日志迁移</a> — 开发环境日志路径迁移</li>
+<li><a href="#3-服务器部署逐步配置systemd-托管">§3 服务器部署配置</a> — systemd 托管完整流程</li>
+<li><a href="#4-为什么部署用-systemctl不直接-uv-run-uvicorn---">§4 为什么用 systemctl</a> — 对比后台进程方案</li>
+<li><a href="#5-演示模式配置01-与覆盖规则">§5 演示模式配置</a> — 全局开关 / 请求头覆盖 / 优先级</li>
+<li><a href="#6-数据源模式配置必须理解">§6 数据源模式</a> — CSV vs Postgres 切换逻辑</li>
+<li><a href="#7-llm-与鉴权配置逐项说明">§7 LLM 与鉴权配置</a> — config.yaml + API key + 地域策略</li>
+<li><a href="#8-日志与可观测性配置">§8 日志与可观测性</a> — 审计日志 + 运行错误 + 缓存配置</li>
+<li><a href="#9-前后端联调时的对齐项避免踩坑">§9 前后端联调对齐项</a> — CORS / Base URL / 端口</li>
+<li><a href="#10-一次性检查清单上线前务必逐项确认">§10 上线前检查清单</a> — 逐项确认矩阵</li>
+</ul>
+<hr />
+<h2 id="1">1) 先看配置放在哪里（非常重要）</h2>
+<table>
+<thead>
+<tr>
+<th>配置位置</th>
+<th>用途</th>
+<th>典型场景</th>
+<th>是否必须</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.yaml</code>（仓库内）</td>
+<td>Agent 行为参数（provider/model/timeout/tool call）</td>
+<td>所有环境</td>
+<td>是</td>
+</tr>
+<tr>
+<td>进程环境变量（<code>export</code> / <code>.env</code>）</td>
+<td>接口密钥、数据源、演示开关、CORS、日志等</td>
+<td>本地开发</td>
+<td>是（至少核心项）</td>
+</tr>
+<tr>
+<td><code>/etc/liulian-agent.env</code>（服务器）</td>
+<td>systemd 启动时注入环境变量</td>
+<td>服务器部署</td>
+<td>是（生产推荐）</td>
+</tr>
+<tr>
+<td>GitHub Actions 密钥（仓库设置）</td>
+<td>部署机 SSH 连接信息</td>
+<td>自动部署/CD</td>
+<td>是（使用 CD 时）</td>
+</tr>
+<tr>
+<td><code>liulian-agent.service</code></td>
+<td>systemd 服务定义（如何拉起 uvicorn）</td>
+<td>服务器部署</td>
+<td>是（生产推荐）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2">2) 本地开发：逐步配置</h2>
+<h3 id="1_1">步骤 1：安装基础工具</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>jq<span class="w"> </span>net-tools<span class="w"> </span>iproute2
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>uv<span class="w"> </span>--version
+</code></pre></div>
+<blockquote>
+<p>说明：<code>uv</code> 使用官方安装器（不是 pip），与我们当前部署流程保持一致。</p>
+</blockquote>
+<h3 id="2_1">步骤 2：克隆并初始化项目</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:liulian-ai/liulian-agent.git
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>liulian-agent
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>uv<span class="w"> </span>venv
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+</code></pre></div>
+<blockquote>
+<p><code>playwright install chromium</code> 下载 Chromium 无头浏览器二进制文件，供在线搜索兜底（<code>web_search</code> 工具的 playwright 链路）使用。<code>uv sync</code> 只安装 Python 包，不含浏览器本体——必须单独执行一次。</p>
+</blockquote>
+<h3 id="3">步骤 3：设置本地环境变量</h3>
+<p>最少建议（按你当前链路）：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_INTERNAL_KEY</span><span class="o">=</span>change-me-in-dev
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GEMINI_API_KEY</span><span class="o">=</span>&lt;your-gemini-key&gt;<span class="w">    </span><span class="c1"># CH 部署默认 provider</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ZHIPUAI_API_KEY</span><span class="o">=</span>&lt;your-glm-key&gt;<span class="w">     </span><span class="c1"># CN/HK 区域回退</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_DATA_SOURCE_MODE</span><span class="o">=</span>csv
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_CSV_DATA_ROOT</span><span class="o">=</span>import_data/csv_data
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">LIULIAN_DEMO_MODE</span><span class="o">=</span><span class="m">0</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_CORS_ALLOWED_ORIGINS</span><span class="o">=</span>http://localhost:3000,http://localhost:8080
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_DEPLOYMENT_REGION</span><span class="o">=</span>CH
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_GEMINI_BLOCKED_REGIONS</span><span class="o">=</span>CN,HK
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_SESSION_LOG_ENABLED</span><span class="o">=</span><span class="m">1</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AGENT_SESSION_LOG_DIR</span><span class="o">=</span>logs/sessions
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>logs/runtime<span class="w"> </span>logs/sessions
+</code></pre></div>
+<p>推荐（持久化）方式：在仓库根目录创建 <code>.env</code>（Agent 会自动读取）</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>cp<span class="w"> </span>.env.example<span class="w"> </span>.env
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="c1"># 编辑 .env，至少填这两项：</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># GEMINI_API_KEY=&lt;your-gemini-key&gt; # CH 部署主 provider（或 GOOGLE_API_KEY）</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># ZHIPUAI_API_KEY=&lt;your-glm-key&gt;   # CN/HK 区域回退（或 GLM_API_KEY）</span>
+</code></pre></div>
+<blockquote>
+<p>注意：修改 <code>.env</code> 后需要重启 Agent 进程才能生效。</p>
+</blockquote>
+<h3 id="4-agent">步骤 4：启动 Agent（开发模式）</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>run<span class="w"> </span>uvicorn<span class="w"> </span>main:app<span class="w"> </span>--reload<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span><span class="w"> </span>&gt;<span class="w"> </span>logs/runtime/agent.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">&amp;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$!</span><span class="w"> </span>&gt;<span class="w"> </span>logs/runtime/agent.pid
+</code></pre></div>
+<h3 id="5">步骤 5：验证服务</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span>http://127.0.0.1:8000/health<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>tail<span class="w"> </span>-n<span class="w"> </span><span class="m">200</span><span class="w"> </span>logs/runtime/agent.log
+</code></pre></div>
+<hr />
+<h2 id="21-agent">2.1) 旧日志迁移到 Agent 仓库目录（开发环境）</h2>
+<p>若你之前把 Agent 日志写在 <code>/workspace/logs</code>，可以执行一次迁移：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>/workspace/repos/liulian-agent/logs/runtime
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>/workspace/repos/liulian-agent/logs/sessions
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>/workspace/logs/agent.log<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span>mv<span class="w"> </span>/workspace/logs/agent.log<span class="w"> </span>/workspace/repos/liulian-agent/logs/runtime/agent.log
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">fi</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>/workspace/logs/agent.pid<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span>mv<span class="w"> </span>/workspace/logs/agent.pid<span class="w"> </span>/workspace/repos/liulian-agent/logs/runtime/agent.pid
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">fi</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>find<span class="w"> </span>/workspace/repos/liulian-agent/logs<span class="w"> </span>-maxdepth<span class="w"> </span><span class="m">1</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s1">&#39;*.jsonl&#39;</span><span class="w"> </span>-exec<span class="w"> </span>mv<span class="w"> </span><span class="o">{}</span><span class="w"> </span>/workspace/repos/liulian-agent/logs/sessions/<span class="w"> </span><span class="se">\;</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>ln<span class="w"> </span>-sfn<span class="w"> </span>/workspace/repos/liulian-agent/logs/runtime/agent.log<span class="w"> </span>/workspace/logs/agent.log
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>ln<span class="w"> </span>-sfn<span class="w"> </span>/workspace/repos/liulian-agent/logs/runtime/agent.pid<span class="w"> </span>/workspace/logs/agent.pid
+</code></pre></div>
+<blockquote>
+<p>迁移后，开发环境统一约定：<br />
+- 运行日志：<code>liulian-agent/logs/runtime/agent.log</code><br />
+- 会话日志：<code>liulian-agent/logs/sessions/&lt;conversation_id&gt;.jsonl</code></p>
+</blockquote>
+<hr />
+<h2 id="3-systemd">3) 服务器部署：逐步配置（systemd 托管）</h2>
+<h3 id="1-github-actions-cd">步骤 1：配置 GitHub Actions 密钥（用于 CD）</h3>
+<p>仓库 <code>Settings -&gt; Secrets and variables -&gt; Actions</code> 添加：</p>
+<table>
+<thead>
+<tr>
+<th>Secret 名称</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SSH_HOST</code></td>
+<td>部署服务器地址</td>
+</tr>
+<tr>
+<td><code>SSH_PORT</code></td>
+<td>SSH 端口（例如 <code>10022</code>）</td>
+</tr>
+<tr>
+<td><code>SSH_USERNAME</code></td>
+<td>SSH 用户名</td>
+</tr>
+<tr>
+<td><code>DEPLOY_SSH_KEY</code></td>
+<td>部署私钥</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2-etcliulian-agentenv">步骤 2：在服务器写 <code>/etc/liulian-agent.env</code></h3>
+<p>完整变量清单及 <code>sudo tee</code> 命令模板见 <a href="../deployment/#etcliulian-agentenv-完整变量清单"><code>deployment.md</code> §0</a>。各变量含义见本文 <a href="#7-llm-与鉴权配置逐项说明">§7</a>。</p>
+<h3 id="3-uv">步骤 3：确保服务器上的 uv 可用（官方安装器）</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="nv">$HOME</span><span class="s2">/.local/bin:</span><span class="nv">$PATH</span><span class="s2">&quot;</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>uv<span class="w"> </span>--version
+</code></pre></div>
+<h3 id="4-systemd">步骤 4：安装/启用 systemd 服务</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">cd</span><span class="w"> </span>~/liulian/agent
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>uv<span class="w"> </span>venv
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>playwright<span class="w"> </span>install<span class="w"> </span>chromium
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>sudo<span class="w"> </span>cp<span class="w"> </span>liulian-agent.service<span class="w"> </span>/etc/systemd/system/
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>liulian-agent
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>liulian-agent
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>liulian-agent<span class="w"> </span>--no-pager
+</code></pre></div>
+<h3 id="5_1">步骤 5：健康检查</h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>curl<span class="w"> </span>-sS<span class="w"> </span>http://127.0.0.1:8000/health<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span>.
+</code></pre></div>
+<hr />
+<h2 id="4-systemctl-uv-run-uvicorn">4) 为什么部署用 systemctl，不直接 <code>uv run uvicorn ... &amp;</code>？</h2>
+<p>你记忆中的命令（<code>uv run uvicorn --reload ... &amp;</code>）是<strong>开发/临时运行</strong>方式。<br />
+生产建议使用 <code>systemd</code>，因为它有：</p>
+<ul>
+<li>进程崩溃自动拉起（<code>Restart=always</code>）</li>
+<li>机器重启后自动启动</li>
+<li>统一服务管理（<code>start/stop/restart/status</code>）</li>
+<li>统一日志（<code>journalctl -u liulian-agent</code>）</li>
+</ul>
+<p>注意：<code>systemctl</code> 管理的服务本体仍是 <strong>uvicorn</strong>，不是别的进程模型。</p>
+<hr />
+<h2 id="5-01">5) 演示模式配置（0/1 与覆盖规则）</h2>
+<h3 id="_2">全局开关（环境变量）</h3>
+<ul>
+<li><code>LIULIAN_DEMO_MODE=1</code>：开启脚本化 demo 回复（不走真实 LLM）</li>
+<li><code>LIULIAN_DEMO_MODE=0</code>：关闭 demo，走真实模型链路</li>
+</ul>
+<h3 id="_3">单次请求开关（请求头）</h3>
+<ul>
+<li><code>X-Demo-Mode: 1</code> 可在单请求层面开启 demo</li>
+</ul>
+<h3 id="_4">优先级说明</h3>
+<ul>
+<li>只要请求头或环境变量任一触发 demo，chat 路径会走 demo pipeline。</li>
+</ul>
+<hr />
+<h2 id="6">6) 数据源模式配置（必须理解）</h2>
+<p><code>AGENT_DATA_SOURCE_MODE</code> 可选：</p>
+<ol>
+<li><code>csv</code>（默认）<br />
+   只读本地 CSV，最稳，适合你当前“SQL 未完全就绪”阶段。</li>
+<li><code>backend</code><br />
+   只调用后端 <code>/internal/agent/*</code> 接口。</li>
+<li><code>auto</code><br />
+   优先 backend，连接失败自动回退 CSV。</li>
+</ol>
+<p><code>AGENT_CSV_DATA_ROOT</code> 指向 CSV 根目录（默认：<code>import_data/csv_data</code>）。</p>
+<hr />
+<h2 id="7-llm">7) LLM 与鉴权配置（逐项说明）</h2>
+<h3 id="configyaml"><code>config.yaml</code> 中关键字段</h3>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>llm.provider</code></td>
+<td>默认模型提供方</td>
+<td><code>gemini</code>（CH 部署）</td>
+</tr>
+<tr>
+<td><code>llm.model</code></td>
+<td>主模型</td>
+<td><code>gemini-2.5-flash</code></td>
+</tr>
+<tr>
+<td><code>llm.fallback_models</code></td>
+<td>同 provider 内回退模型列表</td>
+<td><code>gemini-2.5-flash-lite</code>, <code>gemini-2.5-pro</code></td>
+</tr>
+<tr>
+<td><code>llm.base_url</code></td>
+<td>提供方 API base URL</td>
+<td><code>https://generativelanguage.googleapis.com/v1beta</code></td>
+</tr>
+<tr>
+<td><code>llm.api_key</code></td>
+<td>取环境变量的 key</td>
+<td><code>${GEMINI_API_KEY}</code></td>
+</tr>
+<tr>
+<td><code>llm.default_region</code></td>
+<td>默认部署区域</td>
+<td><code>CH</code></td>
+</tr>
+<tr>
+<td><code>llm.chains</code></td>
+<td>地域感知 provider 链（CH/CN/HK）</td>
+<td>见 <code>llm-strategy.md</code></td>
+</tr>
+<tr>
+<td><code>spring_boot.base_url</code></td>
+<td>后端地址</td>
+<td><code>http://localhost:8080</code></td>
+</tr>
+<tr>
+<td><code>spring_boot.internal_api_key</code></td>
+<td>后端 internal API key</td>
+<td><code>${AGENT_INTERNAL_KEY}</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="key">环境变量中的 Key 关系</h3>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GEMINI_API_KEY</code></td>
+<td>Gemini 主 Key（CH 部署默认 provider）</td>
+</tr>
+<tr>
+<td><code>GOOGLE_API_KEY</code></td>
+<td>Gemini 兼容别名（后备读取）</td>
+</tr>
+<tr>
+<td><code>ZHIPUAI_API_KEY</code></td>
+<td>GLM Key（CN/HK 区域 provider）</td>
+</tr>
+<tr>
+<td><code>GLM_API_KEY</code></td>
+<td>GLM 兼容别名（后备读取）</td>
+</tr>
+<tr>
+<td><code>ZHIPUAI_BASE_URL</code></td>
+<td>GLM base URL 覆盖（可选）</td>
+</tr>
+<tr>
+<td><code>LIULIAN_PRESENTATION_KEY</code></td>
+<td>演示/展示 API 鉴权 Key（<code>/presentation/*</code> 端点使用）</td>
+</tr>
+<tr>
+<td><code>AGENT_DEPLOYMENT_REGION</code></td>
+<td>部署区域（如 <code>HK</code>）</td>
+</tr>
+<tr>
+<td><code>AGENT_GEMINI_BLOCKED_REGIONS</code></td>
+<td>Gemini 禁用区域列表（默认 <code>CN,HK</code>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="gemini">区域策略说明（Gemini 地域受限场景）</h3>
+<p>当请求区域命中 <code>AGENT_GEMINI_BLOCKED_REGIONS</code> 时：</p>
+<ol>
+<li>若当前 provider 为 <code>glm</code>，系统会禁用 GLM→Gemini 回退；</li>
+<li>若当前 provider 为 <code>gemini</code>，系统会自动切回 <code>glm</code>（可用时）；</li>
+<li>请求头 <code>X-User-Region</code> 优先于 <code>AGENT_DEPLOYMENT_REGION</code>。</li>
+</ol>
+<blockquote>
+<p><strong>默认部署</strong>: CH（瑞士）→ Gemini 优先。CN/HK 部署需将 <code>AGENT_DEPLOYMENT_REGION</code> 改为对应区域码，系统会自动切换到 GLM。详见 <code>llm-strategy.md</code>。</p>
+</blockquote>
+<hr />
+<h2 id="8">8) 日志与可观测性配置</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>含义</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENT_SESSION_LOG_ENABLED</code></td>
+<td>是否开启会话日志</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>AGENT_SESSION_LOG_DIR</code></td>
+<td>会话日志目录（按会话分文件）</td>
+<td><code>logs/sessions</code></td>
+</tr>
+<tr>
+<td><code>AGENT_SESSION_LOG_PATH</code></td>
+<td>旧版兼容路径（仅在未设置 DIR 时生效）</td>
+<td>默认不设置</td>
+</tr>
+<tr>
+<td><code>AGENT_ERROR_LOG_PATH</code></td>
+<td>运行错误结构化日志路径（<code>agent/error_log.py</code>）</td>
+<td><code>logs/runtime/agent-errors.jsonl</code></td>
+</tr>
+<tr>
+<td><code>AGENT_ENABLE_SWAGGER</code></td>
+<td>Swagger UI / ReDoc / OpenAPI JSON 路由开关</td>
+<td><code>true</code>（生产建议 <code>false</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>日志包含：请求元信息、耗时、工具输入输出、SSE 事件流、最终回答。</p>
+<h3 id="81-agent-errorsjsonl">8.1 运行错误结构化日志（<code>agent-errors.jsonl</code>）</h3>
+<p><code>agent/error_log.py</code> 提供 <code>record_recoverable_error(...)</code> 接口，把可恢复 / 不透明的 LLM 运行错误以 JSONL 追加写入：</p>
+<ul>
+<li><strong>路径</strong>：<code>AGENT_ERROR_LOG_PATH</code>（默认 <code>logs/runtime/agent-errors.jsonl</code>）</li>
+<li><strong>写入策略</strong>：append-only + 线程锁；payload 预览上限 <code>1000</code> 字符</li>
+<li><strong>典型字段</strong>：<code>timestamp</code>、<code>error_class</code>、<code>error_message</code>、<code>provider</code>、<code>model</code>、<code>request_id</code>、<code>payload_preview</code>、<code>stack_excerpt</code></li>
+<li><strong>用途</strong>：本地排障 + 后续接入日志收集器（loki / datadog / cloudwatch）做长期归档与告警</li>
+</ul>
+<hr />
+<h2 id="85-agent">8.5) Agent 缓存与会话记忆配置</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>含义</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENT_CATALOG_CACHE_DISABLED</code></td>
+<td>禁用启动时的数据目录预加载（<code>list_tables</code> + 各表 <code>get_schema</code>）；设为 <code>1</code>/<code>true</code>/<code>yes</code> 跳过预载，冷启动会多走 2 轮 LLM</td>
+<td>未设置（启用）</td>
+</tr>
+<tr>
+<td><code>AGENT_CONVERSATION_CACHE_TTL_SECONDS</code></td>
+<td><code>ConversationMemory</code> TTL（秒）；控制跨轮工具结果缓存与活跃实体快照的保留时长</td>
+<td><code>600</code></td>
+</tr>
+</tbody>
+</table>
+<p>说明：</p>
+<ul>
+<li><code>CatalogCache</code> 只在应用启动时 <code>refresh</code> 一次；如数据表结构发生变化需重启 Agent。失败时容错，Agent 退回到标准 <code>list_tables</code>/<code>get_schema</code> 工具链。</li>
+<li><code>ConversationMemory</code> 采用 TTL + LRU；过期或 LRU 淘汰后会话不再命中短路，重新走 LLM 路径。</li>
+</ul>
+<hr />
+<h2 id="9">9) 前后端联调时的”对齐项”（避免踩坑）</h2>
+<ol>
+<li>前端若直连 Agent：<br />
+<code>NEXT_PUBLIC_CHAT_TRANSPORT=agent</code> 且 <code>NEXT_PUBLIC_AGENT_BASE_URL</code> 指向 Agent 地址。</li>
+<li>前端若走后端代理：<br />
+<code>NEXT_PUBLIC_CHAT_TRANSPORT=backend</code>，并保证 backend <code>/api/chat/stream</code> 可用。</li>
+<li>Agent 的 <code>AGENT_CORS_ALLOWED_ORIGINS</code> 必须包含前端域名（含端口）。</li>
+<li>backend 模式下，Agent <code>AGENT_INTERNAL_KEY</code> 需与 backend 内部接口鉴权一致。</li>
+</ol>
+<h3 id="91-docker">9.1) Docker 容器开发环境端口映射</h3>
+<p>所有服务运行在 Docker 容器 <code>my-ubuntu-dev</code> 内部。容器启动时需映射 3 个端口到主机：</p>
+<table>
+<thead>
+<tr>
+<th>容器端口</th>
+<th>主机端口</th>
+<th>服务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3000</td>
+<td>3000</td>
+<td>Frontend（Next.js dev server）</td>
+</tr>
+<tr>
+<td>8000</td>
+<td>8000</td>
+<td>Agent（uvicorn）</td>
+</tr>
+<tr>
+<td>8080</td>
+<td>8080</td>
+<td>Backend（Spring Boot）</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># 创建容器时指定端口映射（首次）</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>my-ubuntu-dev<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>-p<span class="w"> </span><span class="m">3000</span>:3000<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:8080<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span>-v<span class="w"> </span>&lt;workspace-root&gt;:/workspace<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span>&lt;image-name&gt;
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># 验证端口映射</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>docker<span class="w"> </span>port<span class="w"> </span>my-ubuntu-dev
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="c1"># 容器内启动服务</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>my-ubuntu-dev<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span>“cd<span class="w"> </span>/workspace/repos/liulian-web<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>dev”
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>my-ubuntu-dev<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span>“cd<span class="w"> </span>/workspace/repos/liulian-agent<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>uvicorn<span class="w"> </span>main:app<span class="w"> </span>--reload<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8000</span>”
+</code></pre></div>
+<p>主机浏览器访问 <code>http://127.0.0.1:3000</code> 即可使用前端。</p>
+<hr />
+<h2 id="10">10) 一次性检查清单（上线前务必逐项确认）</h2>
+<ul>
+<li>[ ] <code>uv</code> 可执行且在 PATH</li>
+<li>[ ] <code>playwright install chromium</code> 已执行（<code>web_search</code> 在线搜索依赖 Chromium 无头浏览器）</li>
+<li>[ ] <code>/etc/liulian-agent.env</code> 已创建且 Key 非空</li>
+<li>[ ] <code>AGENT_DATA_SOURCE_MODE</code> 与你当前阶段一致（建议 <code>csv</code>）</li>
+<li>[ ] <code>AGENT_CSV_DATA_ROOT</code> 路径真实存在</li>
+<li>[ ] <code>AGENT_CORS_ALLOWED_ORIGINS</code> 包含前端地址</li>
+<li>[ ] <code>LIULIAN_DEMO_MODE</code> 按环境设置为 <code>0</code> 或 <code>1</code></li>
+<li>[ ] <code>liulian-agent.service</code> 已 enable，<code>systemctl status</code> 正常</li>
+<li>[ ] <code>/health</code> 返回正常</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "content.code.copy", "navigation.top"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
