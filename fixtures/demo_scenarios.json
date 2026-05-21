@@ -1,432 +1,170 @@
 {
   "scenarios": [
     {
-      "id": "hsbc-services",
+      "id": "bern-forecast",
       "trigger": {
         "message_contains": [
-          "what services",
-          "services does this bank",
-          "services offered",
-          "hsbc services"
-        ],
-        "context_sort_id": "HSBC"
-      },
-      "pipeline": [
-        {
-          "type": "trace",
-          "data": {
-            "step": "intent",
-            "detail": "Classified as bank_services_query"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "plan",
-            "detail": "Fetch HSBC service catalogue from demo fixtures"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool",
-            "detail": "get_bank_services(sort_id=HSBC)"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool_result",
-            "detail": "Retrieved 6 HSBC services"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "HSBC Hong Kong offers a comprehensive range of services:\n\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Personal Banking** — savings, current accounts, deposits\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Wealth Management** — investment advice and portfolio support\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Credit Cards** — cashback and premium cards\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Mortgages** — home loan products\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Business Banking** — SME and corporate services\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Foreign Exchange** — multi-currency and FX services"
-          }
-        },
-        {
-          "type": "references",
-          "data": [
-            {
-              "tool": "demo_data",
-              "table": "HSBC Hong Kong",
-              "title": "HSBC Hong Kong",
-              "url": "https://www.hsbc.com.hk/"
-            },
-            {
-              "tool": "demo_data",
-              "table": "About HSBC",
-              "title": "About HSBC Hong Kong",
-              "url": "https://www.about.hsbc.com.hk/"
-            }
-          ]
-        },
-        {
-          "type": "suggestions",
-          "data": [
-            "Tell me about this bank",
-            "Compare HSBC and Standard Chartered",
-            "What are HSBC's mortgage options?"
-          ]
-        },
-        {
-          "type": "done",
-          "data": {
-            "conversation_id": "demo-hsbc-services",
-            "usage": {
-              "prompt_tokens": 90,
-              "completion_tokens": 150
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "hsbc-about",
-      "trigger": {
-        "message_contains": [
-          "about this bank",
-          "tell me about this bank",
-          "what is hsbc"
-        ],
-        "context_sort_id": "HSBC"
-      },
-      "pipeline": [
-        {
-          "type": "trace",
-          "data": {
-            "step": "intent",
-            "detail": "Classified as bank_overview_query"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "plan",
-            "detail": "Fetch HSBC profile and establishment history"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool",
-            "detail": "get_bank_profile(sort_id=HSBC)"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool_result",
-            "detail": "Retrieved HSBC overview profile"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "**HSBC Hong Kong** is one of Hong Kong's oldest and largest banks, founded in **1865**.\n\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Headquarters:** Central, Hong Kong\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Branches:** 92\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "- **Role:** A long-standing cornerstone of Hong Kong's financial system"
-          }
-        },
-        {
-          "type": "references",
-          "data": [
-            {
-              "tool": "demo_data",
-              "table": "HSBC History",
-              "title": "HSBC History",
-              "url": "https://www.about.hsbc.com.hk/our-history"
-            }
-          ]
-        },
-        {
-          "type": "suggestions",
-          "data": [
-            "What services does this bank offer?",
-            "Compare HSBC and Standard Chartered",
-            "How many branches does HSBC have?"
-          ]
-        },
-        {
-          "type": "done",
-          "data": {
-            "conversation_id": "demo-hsbc-about",
-            "usage": {
-              "prompt_tokens": 80,
-              "completion_tokens": 130
-            }
-          }
-        }
-      ]
-    },
-    {
-      "id": "compare-hsbc-scb",
-      "trigger": {
-        "message_contains": [
-          "compare hsbc and standard chartered",
-          "hsbc vs standard chartered",
-          "compare with standard chartered"
+          "bern",
+          "aare-bern",
+          "show bern",
+          "next 72",
+          "72 hours",
+          "72h forecast"
         ]
       },
       "pipeline": [
-        {
-          "type": "trace",
-          "data": {
-            "step": "intent",
-            "detail": "Classified as bank_comparison"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "plan",
-            "detail": "Compare HSBC and SCB summary attributes"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool",
-            "detail": "get_bank_profile(sort_id=HSBC)"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool",
-            "detail": "get_bank_profile(sort_id=SCB)"
-          }
-        },
-        {
-          "type": "trace",
-          "data": {
-            "step": "tool_result",
-            "detail": "Retrieved both profiles"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "**HSBC vs Standard Chartered (Hong Kong)**\n\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "| Attribute | HSBC | Standard Chartered |\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "|---|---|---|\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "| Founded | 1865 | 1859 |\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "| Branches | 92 | 70 |\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "| Headquarters | Central, HK | Central, HK |\n\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "HSBC has a larger local branch footprint, while Standard Chartered has wider cross-border specialization."
-          }
-        },
-        {
-          "type": "references",
-          "data": [
-            {
-              "tool": "demo_data",
-              "table": "HSBC Hong Kong",
-              "title": "HSBC Hong Kong",
-              "url": "https://www.hsbc.com.hk/"
-            },
-            {
-              "tool": "demo_data",
-              "table": "Standard Chartered Hong Kong",
-              "title": "Standard Chartered Hong Kong",
-              "url": "https://www.sc.com/hk/"
-            }
-          ]
-        },
-        {
-          "type": "suggestions",
-          "data": [
-            "Add BOCHK to the comparison",
-            "Tell me about this bank",
-            "What services does this bank offer?"
-          ]
-        },
-        {
-          "type": "done",
-          "data": {
-            "conversation_id": "demo-compare",
-            "usage": {
-              "prompt_tokens": 120,
-              "completion_tokens": 180
-            }
-          }
-        }
+        { "type": "trace", "data": { "step": "intent", "detail": "Classified as station_forecast_query" } },
+        { "type": "trace", "data": { "step": "plan", "detail": "Resolve station, then call query_forecasts" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "station_matcher(query='bern') -> aare-bern" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "query_forecasts(station_id='aare-bern', model_id='patchtst', horizon_hours=72)" } },
+        { "type": "trace", "data": { "step": "tool_result", "detail": "72-step forecast with Q05-Q95 bands" } },
+        { "type": "chunk", "data": { "text": "**Aare at Bern — 72-hour discharge forecast (PatchTST)**\n\n" } },
+        { "type": "chunk", "data": { "text": "- Mean trajectory rises gently from **~408 m³/s** to **~440 m³/s** over the window.\n" } },
+        { "type": "chunk", "data": { "text": "- Q05-Q95 prediction band widens with horizon — roughly **±17 m³/s** at h+24, **±33 m³/s** at h+72.\n" } },
+        { "type": "chunk", "data": { "text": "- No threshold crossing: the elevated mark sits at 600 m³/s; the Q95 ceiling stays near 475 m³/s.\n\n" } },
+        { "type": "chunk", "data": { "text": "Backtest quality on the last observed window: **MAE 6.16**, **RMSE 7.55**, **coverage@90 100%** — the band is well-calibrated for this station." } },
+        { "type": "references", "data": [
+          { "tool": "query_forecasts", "table": "liulian-api /forecasts", "title": "Aare-Bern · PatchTST · 72h", "url": "http://localhost:8000/forecasts?station_id=aare-bern" }
+        ]},
+        { "type": "suggestions", "data": [
+          "Compare PatchTST and Chronos-2 for Bern",
+          "Which stations have elevated risk?",
+          "How is forecast quality measured?"
+        ]},
+        { "type": "done", "data": { "conversation_id": "demo-bern-forecast", "usage": { "prompt_tokens": 95, "completion_tokens": 165 } } }
       ]
     },
     {
-      "id": "default-greeting",
+      "id": "compare-models",
+      "trigger": {
+        "message_contains": [
+          "compare",
+          "patchtst",
+          "chronos",
+          "vs",
+          "which model"
+        ]
+      },
+      "pipeline": [
+        { "type": "trace", "data": { "step": "intent", "detail": "Classified as model_comparison" } },
+        { "type": "trace", "data": { "step": "plan", "detail": "Fetch both forecasts for aare-bern, then compare" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "query_forecasts(station_id='aare-bern', model_id='patchtst')" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "query_forecasts(station_id='aare-bern', model_id='chronos-2')" } },
+        { "type": "trace", "data": { "step": "tool_result", "detail": "Retrieved both forecast series" } },
+        { "type": "chunk", "data": { "text": "**PatchTST vs Chronos-2 — Aare at Bern**\n\n" } },
+        { "type": "chunk", "data": { "text": "| Aspect | PatchTST | Chronos-2 |\n" } },
+        { "type": "chunk", "data": { "text": "|---|---|---|\n" } },
+        { "type": "chunk", "data": { "text": "| Type | Trained on SwissRiver | Zero-shot foundation model |\n" } },
+        { "type": "chunk", "data": { "text": "| Cold-start | Needs the trained checkpoint | Works with no station-specific training |\n" } },
+        { "type": "chunk", "data": { "text": "| Band width | Tighter on familiar regimes | Slightly wider, more conservative |\n\n" } },
+        { "type": "chunk", "data": { "text": "For an established station like Bern, **PatchTST** gives a tighter, well-calibrated band. **Chronos-2** is the better choice when onboarding a new station with little history." } },
+        { "type": "references", "data": [
+          { "tool": "query_forecasts", "table": "liulian-api /forecasts", "title": "Aare-Bern · model comparison", "url": "http://localhost:8000/forecasts?station_id=aare-bern" }
+        ]},
+        { "type": "suggestions", "data": [
+          "Show the Bern forecast",
+          "Recommend a model for a new dataset",
+          "Which stations have elevated risk?"
+        ]},
+        { "type": "done", "data": { "conversation_id": "demo-compare-models", "usage": { "prompt_tokens": 110, "completion_tokens": 175 } } }
+      ]
+    },
+    {
+      "id": "station-risk",
+      "trigger": {
+        "message_contains": [
+          "risk",
+          "elevated",
+          "which stations",
+          "threshold",
+          "alert",
+          "q95 above"
+        ]
+      },
+      "pipeline": [
+        { "type": "trace", "data": { "step": "intent", "detail": "Classified as risk_scan" } },
+        { "type": "trace", "data": { "step": "plan", "detail": "Scan all stations, flag any with Q95 above the elevated mark" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "query_forecasts(horizon_hours=72) for 5 stations" } },
+        { "type": "trace", "data": { "step": "tool_result", "detail": "No station crosses the 600 m³/s elevated threshold in the next 72h" } },
+        { "type": "chunk", "data": { "text": "**Risk scan — next 72 hours, elevated mark 600 m³/s**\n\n" } },
+        { "type": "chunk", "data": { "text": "- Aare-Bern — Q95 peak ~475 m³/s — within range\n" } },
+        { "type": "chunk", "data": { "text": "- Aare-Thun — Q95 peak ~360 m³/s — within range\n" } },
+        { "type": "chunk", "data": { "text": "- Rhine-Basel — Q95 peak ~1080 m³/s — large river, own baseline\n" } },
+        { "type": "chunk", "data": { "text": "- Reuss-Luzern, Limmat-Zurich — within range\n\n" } },
+        { "type": "chunk", "data": { "text": "No threshold crossings projected. To be notified automatically, I can create an alert rule — e.g. *fire when Q95 at any station exceeds 850 m³/s within 72h*." } },
+        { "type": "suggestions", "data": [
+          "Create that alert rule",
+          "Show the Bern forecast",
+          "Compare PatchTST and Chronos-2"
+        ]},
+        { "type": "done", "data": { "conversation_id": "demo-station-risk", "usage": { "prompt_tokens": 100, "completion_tokens": 160 } } }
+      ]
+    },
+    {
+      "id": "forecast-quality",
+      "trigger": {
+        "message_contains": [
+          "quality",
+          "accuracy",
+          "how good",
+          "mae",
+          "rmse",
+          "coverage",
+          "how is forecast"
+        ]
+      },
+      "pipeline": [
+        { "type": "trace", "data": { "step": "intent", "detail": "Classified as metric_explainer" } },
+        { "type": "trace", "data": { "step": "tool", "detail": "compute_metric(observed, mean, q05, q95)" } },
+        { "type": "chunk", "data": { "text": "**How LIULIAN scores a forecast**\n\n" } },
+        { "type": "chunk", "data": { "text": "- **MAE** — mean absolute error of the central trajectory vs the observed series. Lower is better; Bern's last window is **6.16 m³/s**.\n" } },
+        { "type": "chunk", "data": { "text": "- **RMSE** — penalises large misses more heavily. Bern: **7.55 m³/s**.\n" } },
+        { "type": "chunk", "data": { "text": "- **Coverage@90** — share of observations that fall inside the Q05-Q95 band. A calibrated 90% interval should sit near 90%; Bern reads **100%** here (slightly conservative on this short window).\n\n" } },
+        { "type": "chunk", "data": { "text": "Together these tell you both *how close* the forecast is and *whether you can trust the uncertainty band*." } },
+        { "type": "suggestions", "data": [
+          "Show the Bern forecast",
+          "Which stations have elevated risk?",
+          "Compare PatchTST and Chronos-2"
+        ]},
+        { "type": "done", "data": { "conversation_id": "demo-forecast-quality", "usage": { "prompt_tokens": 85, "completion_tokens": 150 } } }
+      ]
+    },
+    {
+      "id": "greeting",
       "trigger": {
         "message_contains": [
           "hello",
           "hi",
-          "help"
+          "help",
+          "what can you",
+          "who are you"
         ]
       },
       "pipeline": [
-        {
-          "type": "trace",
-          "data": {
-            "step": "intent",
-            "detail": "Classified as greeting"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "你好！我是 LIULIAN 助手，当前运行在 Demo 模式。\n\n"
-          }
-        },
-        {
-          "type": "chunk",
-          "data": {
-            "text": "I can help with bank overviews, services, and comparisons for HSBC, Standard Chartered, and BOCHK."
-          }
-        },
-        {
-          "type": "suggestions",
-          "data": [
-            "Tell me about this bank",
-            "What services does this bank offer?",
-            "Compare HSBC and Standard Chartered"
-          ]
-        },
-        {
-          "type": "done",
-          "data": {
-            "conversation_id": "demo-greeting",
-            "usage": {
-              "prompt_tokens": 20,
-              "completion_tokens": 40
-            }
-          }
-        }
+        { "type": "trace", "data": { "step": "intent", "detail": "Classified as greeting" } },
+        { "type": "chunk", "data": { "text": "Hi — I'm the **LIULIAN BI agent** for SwissRiver streamflow forecasting (offline demo mode).\n\n" } },
+        { "type": "chunk", "data": { "text": "I can read forecasts, compare models, scan stations for elevated risk, and explain forecast quality. Ask me in plain English." } },
+        { "type": "suggestions", "data": [
+          "Show the Bern forecast",
+          "Compare PatchTST and Chronos-2",
+          "Which stations have elevated risk?"
+        ]},
+        { "type": "done", "data": { "conversation_id": "demo-greeting", "usage": { "prompt_tokens": 20, "completion_tokens": 55 } } }
       ]
     }
   ],
   "fallback": {
     "id": "fallback",
     "pipeline": [
-      {
-        "type": "trace",
-        "data": {
-          "step": "intent",
-          "detail": "No specific scripted scenario matched"
-        }
-      },
-      {
-        "type": "chunk",
-        "data": {
-          "text": "I'm running in offline demo mode with scripted answers. "
-        }
-      },
-      {
-        "type": "chunk",
-        "data": {
-          "text": "Try asking about HSBC, Standard Chartered, or comparing both banks."
-        }
-      },
-      {
-        "type": "suggestions",
-        "data": [
-          "Tell me about this bank",
-          "What services does this bank offer?",
-          "Compare HSBC and Standard Chartered"
-        ]
-      },
-      {
-        "type": "done",
-        "data": {
-          "conversation_id": "demo-fallback",
-          "usage": {
-            "prompt_tokens": 15,
-            "completion_tokens": 30
-          }
-        }
-      }
+      { "type": "trace", "data": { "step": "intent", "detail": "No scripted scenario matched" } },
+      { "type": "chunk", "data": { "text": "I'm running in offline demo mode with scripted SwissRiver answers. " } },
+      { "type": "chunk", "data": { "text": "Try: \"show the Bern forecast\", \"compare PatchTST and Chronos-2\", or \"which stations have elevated risk?\"" } },
+      { "type": "suggestions", "data": [
+        "Show the Bern forecast",
+        "Compare PatchTST and Chronos-2",
+        "Which stations have elevated risk?"
+      ]},
+      { "type": "done", "data": { "conversation_id": "demo-fallback", "usage": { "prompt_tokens": 15, "completion_tokens": 35 } } }
     ]
   }
 }

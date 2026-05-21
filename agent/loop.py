@@ -17,9 +17,11 @@ from agent.planner import next_step
 from agent.state import AgentState, ToolCallRecord
 from agent.suggestions import generate_suggestions
 from datasource.client import DataSourceClient
-from tools.bank_matcher import match_banks
-from tools.db_reader import db_read
-from tools.calculator import calculate
+from tools.station_matcher import match_stations
+from tools.query_forecasts import query_forecasts
+from tools.recommend_model import recommend_model
+from tools.compute_metric import compute_metric
+from tools.create_alert_rule import create_alert_rule
 from tools.web_search import web_search
 from agent.reliability import synthesize_reliability
 from tools.registry import ToolRegistry
@@ -449,41 +451,65 @@ def _answer_from_context(query: str, context_data: dict[str, Any] | None) -> str
 def _build_default_registry(ds_client: DataSourceClient) -> ToolRegistry:
     registry = ToolRegistry()
 
-    async def _db_reader_fn(input_data: dict) -> dict:
-        return await db_read(input_data, client=ds_client)
+    async def _station_matcher_fn(input_data: dict) -> dict:
+        return await match_stations(input_data, client=ds_client)
 
     registry.register(
-        name="db_reader",
-        description="Read data from the database. Actions: list_tables, get_schema, query.",
+        name="station_matcher",
+        description=(
+            "Resolve a free-text place name to a known SwissRiver station id. "
+            "Fuzzy, alias- and typo-tolerant (e.g. 'Zürich' -> limmat-zurich, 'lucern' -> reuss-luzern)."
+        ),
         input_schema={
             "type": "object",
             "properties": {
-                "action": {"type": "string", "enum": ["list_tables", "get_schema", "query"]},
-                "table": {"type": "string"},
-                "columns": {"type": "array", "items": {"type": "string"}},
-                "filters": {"type": "array"},
+                "query": {"type": "string"},
+                "threshold": {"type": "number"},
                 "limit": {"type": "integer"},
             },
-            "required": ["action"],
+            "required": ["query"],
         },
-        fn=_db_reader_fn,
+        fn=_station_matcher_fn,
     )
 
+    async def _query_forecasts_fn(input_data: dict) -> dict:
+        return await query_forecasts(input_data, client=ds_client)
+
     registry.register(
-        name="calculator",
-        description="Perform arithmetic, statistical, or comparison calculations.",
+        name="query_forecasts",
+        description=(
+            "Query water-level / discharge forecasts for a station. Returns the mean "
+            "trajectory plus Q05-Q95 prediction-interval bands for the requested horizon."
+        ),
         input_schema={
             "type": "object",
             "properties": {
-                "operation": {"type": "string", "enum": ["arithmetic", "statistics", "comparison"]},
-                "expression": {"type": "string"},
-                "data": {"type": "array"},
-                "stat": {"type": "string"},
-                "compare": {"type": "object"},
+                "station_id": {"type": "string"},
+                "model_id": {"type": "string"},
+                "horizon_hours": {"type": "integer"},
             },
-            "required": ["operation"],
         },
-        fn=calculate,
+        fn=_query_forecasts_fn,
+    )
+
+    async def _recommend_model_fn(input_data: dict) -> dict:
+        return await recommend_model(input_data, client=ds_client)
+
+    registry.register(
+        name="recommend_model",
+        description=(
+            "Recommend forecasting models for a dataset based on its features "
+            "(series length, seasonality, channel count). Returns ranked recommendations."
+        ),
+        input_schema={
+            "type": "object",
+            "properties": {
+                "dataset_id": {"type": "string"},
+                "features": {"type": "object"},
+            },
+            "required": ["dataset_id"],
+        },
+        fn=_recommend_model_fn,
     )
 
     registry.register(
@@ -507,27 +533,47 @@ def _build_default_registry(ds_client: DataSourceClient) -> ToolRegistry:
         fn=web_search,
     )
 
-    async def _bank_matcher_fn(input_data: dict) -> dict:
-        return await match_banks(input_data, client=ds_client)
+    async def _compute_metric_fn(input_data: dict) -> dict:
+        return await compute_metric(input_data, client=ds_client)
 
     registry.register(
-        name="bank_matcher",
+        name="compute_metric",
         description=(
-            "Rank banks by cross-border account-opening fit. Use for intent=account_opening. "
-            "Inputs: entity_type (personal|business), registration_region, target_open_region, "
-            "special_needs (list). Returns top matches with a data_provenance=ai_generated_unverified caveat."
+            "Compute forecast-quality metrics (MAE, RMSE, coverage@90) from observed "
+            "vs predicted series with Q05-Q95 prediction bands."
         ),
         input_schema={
             "type": "object",
             "properties": {
-                "entity_type": {"type": "string", "enum": ["personal", "business", ""]},
-                "registration_region": {"type": "string"},
-                "target_open_region": {"type": "string"},
-                "special_needs": {"type": "array", "items": {"type": "string"}},
-                "limit": {"type": "integer"},
+                "observed": {"type": "array", "items": {"type": "number"}},
+                "mean": {"type": "array", "items": {"type": "number"}},
+                "q05": {"type": "array", "items": {"type": "number"}},
+                "q95": {"type": "array", "items": {"type": "number"}},
             },
         },
-        fn=_bank_matcher_fn,
+        fn=_compute_metric_fn,
+    )
+
+    async def _create_alert_rule_fn(input_data: dict) -> dict:
+        return await create_alert_rule(input_data, client=ds_client)
+
+    registry.register(
+        name="create_alert_rule",
+        description=(
+            "Create an alert rule that fires when a station metric crosses a threshold "
+            "(e.g. Q95 discharge > 850 m³/s within the next 72h). Returns the created rule."
+        ),
+        input_schema={
+            "type": "object",
+            "properties": {
+                "station_id": {"type": "string"},
+                "metric": {"type": "string"},
+                "operator": {"type": "string", "enum": [">", ">=", "<", "<=", ""]},
+                "threshold": {"type": "number"},
+                "horizon_hours": {"type": "integer"},
+            },
+        },
+        fn=_create_alert_rule_fn,
     )
 
     return registry
