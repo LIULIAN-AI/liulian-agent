@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import asyncio
 
-import pytest
-
 from tools.station_matcher import match_stations
 from tools.recommend_model import recommend_model
 from tools.create_alert_rule import create_alert_rule

@@ -31,7 +31,7 @@ def _coverage(obs: list[float], q05: list[float], q95: list[float]) -> float:
 
 def _crps_proxy(obs: list[float], mean: list[float], q05: list[float], q95: list[float]) -> float:
     """Lazy CRPS approximation; production swaps for scipy.stats."""
-    interval_width = sum(h - l for h, l in zip(q95, q05)) / max(len(obs), 1)
+    interval_width = sum(hi - lo for hi, lo in zip(q95, q05)) / max(len(obs), 1)
     return _mae(obs, mean) + 0.1 * interval_width
 
 
